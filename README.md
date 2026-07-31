@@ -27,15 +27,18 @@ npx netlify dev
 
 ## 档案馆后台安全
 
-后台不在任何公开页面、站点地图或搜索索引中。服务端仅接受携带正确 `REDSTONE_ADMIN_TOKEN` 的请求，并且管理员密钥只保存在当前浏览器会话中。
+后台不在任何公开页面、站点地图或搜索索引中。服务端会同时核验管理员用户名和口令，且凭据只保存在当前浏览器会话中。
 
 部署前在 Netlify 项目环境变量中设置：
 
 ```text
 REDSTONE_ADMIN_TOKEN
+REDSTONE_ADMIN_USERNAME
 ```
 
 未设置该变量时，后台会安全地返回“尚未配置管理员密钥”，不会允许任何管理或上传操作。真实密钥绝不能提交到 GitHub；可参考 [`.env.example`](.env.example)。
+
+管理员凭据仅保存在本机的 `PRIVATE_ADMIN_KEY.txt`，该文件已经被 Git 忽略；请妥善保存，不要公开或提交。
 
 ## 技术栈
 

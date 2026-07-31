@@ -18,6 +18,7 @@ const categories = [
   "自动合成",
 ];
 
+let username = sessionStorage.getItem("redstoneAdminUsername") || "";
 let token = sessionStorage.getItem("redstoneAdminToken") || "";
 let works = [];
 let activeId = "";
@@ -30,6 +31,7 @@ const uploadLimits = {
 const loginPanel = document.querySelector("#loginPanel");
 const adminPanel = document.querySelector("#adminPanel");
 const loginButton = document.querySelector("#loginButton");
+const usernameInput = document.querySelector("#usernameInput");
 const tokenInput = document.querySelector("#tokenInput");
 const loginMessage = document.querySelector("#loginMessage");
 const workList = document.querySelector("#workList");
@@ -61,6 +63,7 @@ function formatBytes(bytes) {
 }
 
 categoryInput.innerHTML = categories.map((name) => `<option value="${name}">${name}</option>`).join("");
+usernameInput.value = username;
 tokenInput.value = token;
 
 function setMessage(target, message) {
@@ -92,6 +95,7 @@ function resetUploadProgress(kind) {
 function headers() {
   return {
     "content-type": "application/json",
+    "x-admin-username": username,
     "x-admin-token": token,
   };
 }
@@ -102,6 +106,8 @@ async function requestJson(url, options = {}) {
   if (!response.ok) {
     if (response.status === 401 || response.status === 403) {
       sessionStorage.removeItem("redstoneAdminToken");
+      sessionStorage.removeItem("redstoneAdminUsername");
+      username = "";
       token = "";
     }
     throw new Error(data.error || "请求失败。");
@@ -182,7 +188,10 @@ function formToWork() {
 
 async function loadWorks() {
   const data = await requestJson("/api/admin/works", {
-    headers: { "x-admin-token": token },
+    headers: {
+      "x-admin-username": username,
+      "x-admin-token": token,
+    },
   });
   works = data.works || [];
   showAdmin();
@@ -234,6 +243,7 @@ function uploadWithProgress({ file, kind, onProgress }) {
     const xhr = new XMLHttpRequest();
     xhr.open("POST", "/api/admin/upload");
     xhr.timeout = 120000;
+    xhr.setRequestHeader("x-admin-username", username);
     xhr.setRequestHeader("x-admin-token", token);
     xhr.upload.addEventListener("progress", (event) => {
       if (!event.lengthComputable) {
@@ -289,11 +299,13 @@ async function uploadFile(input, kind) {
 }
 
 loginButton.addEventListener("click", async () => {
+  username = usernameInput.value.trim();
   token = tokenInput.value.trim();
-  if (!token) {
-    setMessage(loginMessage, "请输入管理密钥。");
+  if (!username || !token) {
+    setMessage(loginMessage, "请输入管理员用户名和口令。");
     return;
   }
+  sessionStorage.setItem("redstoneAdminUsername", username);
   sessionStorage.setItem("redstoneAdminToken", token);
   setMessage(loginMessage, "正在进入后台...");
   try {
@@ -337,7 +349,10 @@ deleteButton.addEventListener("click", async () => {
   try {
     const data = await requestJson(`/api/admin/works?id=${encodeURIComponent(activeId)}`, {
       method: "DELETE",
-      headers: { "x-admin-token": token },
+      headers: {
+        "x-admin-username": username,
+        "x-admin-token": token,
+      },
     });
     works = data.works || [];
     if (works[0]) fillForm(works[0]);
@@ -370,7 +385,7 @@ document.querySelector("#uploadDownloadButton").addEventListener("click", async 
   }
 });
 
-if (token) {
+if (username && token) {
   loadWorks().catch(() => showLogin());
 } else {
   showLogin();

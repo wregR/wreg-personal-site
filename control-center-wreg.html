@@ -24,14 +24,18 @@
     <main class="admin-shell">
       <section id="loginPanel" class="admin-login">
         <h1>管理员登录</h1>
-        <p>该页面不在公开网站中提供入口。输入由服务端环境变量保存的管理密钥后，才可读取或修改档案数据。</p>
+        <p>该页面不在公开网站中提供入口。用户名和口令都会由服务端环境变量核验，通过后才可读取或修改档案数据。</p>
         <label>
-          管理口令
+          管理员用户名
+          <input id="usernameInput" type="text" autocomplete="username" />
+        </label>
+        <label>
+          管理员口令
           <input id="tokenInput" type="password" autocomplete="current-password" />
         </label>
         <button id="loginButton" class="admin-button">进入后台</button>
         <p id="loginMessage" class="admin-message"></p>
-        <p class="admin-security-note">密钥只保留在当前浏览器会话中；关闭标签页后需要重新输入。</p>
+        <p class="admin-security-note">用户名和口令只保留在当前浏览器会话中；关闭标签页后需要重新输入。</p>
       </section>
 
       <section id="adminPanel" class="admin-grid" hidden>
