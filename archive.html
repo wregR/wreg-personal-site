@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="wreg 红石档案馆：按类型整理红石作品、简介与资料。" />
+    <title>红石档案馆｜wreg</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#/" aria-label="返回全部作品">
+        <span class="brand-block"></span>
+        <span><strong>红石档案馆</strong><small>wreg / Redstone Archive</small></span>
+      </a>
+      <nav class="archive-portal-nav" aria-label="网站主导航">
+        <a href="./index.html">简介</a>
+        <a class="is-current" href="./archive.html">MC档案馆</a>
+        <a href="./research.html">科研</a>
+      </nav>
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input id="searchInput" type="search" placeholder="搜索作品、标签、功能..." autocomplete="off" />
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-scene" aria-hidden="true">
+          <span class="pixel sun"></span><span class="pixel torch torch-a"></span><span class="pixel torch torch-b"></span>
+          <span class="rail rail-a"></span><span class="rail rail-b"></span>
+          <span class="redstone-line line-a"></span><span class="redstone-line line-b"></span><span class="machine-core"></span>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow">Minecraft Redstone Collection</p>
+          <h1>红石档案馆</h1>
+          <p>按机器类型整理图片、简介和下载入口，保存储电、物流、矿车、编码与综合机械的技术资料。</p>
+        </div>
+      </section>
+
+      <section class="layout">
+        <aside class="sidebar" aria-label="作品分类">
+          <div class="sidebar-title">分类标签</div>
+          <nav id="categoryNav" class="category-list"></nav>
+        </aside>
+        <section class="content-panel">
+          <div id="listView">
+            <div class="section-head">
+              <div><p id="crumb" class="crumb">全部作品</p><h2 id="pageTitle">全部红石作品</h2></div>
+              <span id="resultCount" class="count-badge"></span>
+            </div>
+            <div id="gallery" class="gallery"></div>
+          </div>
+          <article id="detailView" class="detail" hidden></article>
+        </section>
+      </section>
+    </main>
+
+    <footer>
+      <span>当前仍兼容原档案馆数据与搜索逻辑。</span>
+      <span><a class="admin-footer-link" href="./index.html">个人简介</a> · <a class="admin-footer-link" href="./research.html">科研</a></span>
+    </footer>
+    <script src="app.js"></script>
+  </body>
+</html>

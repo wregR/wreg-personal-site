@@ -1,0 +1,245 @@
+.admin-shell {
+  width: min(1420px, 100%);
+}
+
+.admin-top-link {
+  margin-bottom: 0;
+}
+
+.admin-login,
+.admin-list-panel,
+.admin-editor {
+  border: 4px solid #0a0d09;
+  background: rgba(34, 40, 31, 0.96);
+  box-shadow: 6px 6px 0 #080b07;
+}
+
+.admin-login {
+  max-width: 560px;
+  margin: 80px auto;
+  padding: 28px;
+}
+
+.admin-security-note {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.admin-login h1 {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+
+.admin-login p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.admin-grid {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 22px;
+}
+
+.admin-list-panel,
+.admin-editor {
+  padding: 20px;
+}
+
+.admin-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+  border-bottom: 4px solid #151a13;
+  padding-bottom: 16px;
+}
+
+.admin-head h2 {
+  margin-bottom: 0;
+}
+
+.admin-work-list {
+  display: grid;
+  gap: 10px;
+}
+
+.admin-work-item {
+  width: 100%;
+  border: 3px solid #11150f;
+  padding: 10px;
+  color: var(--text);
+  background: #38402f;
+  box-shadow: 3px 3px 0 #0b0d0a;
+  cursor: pointer;
+  text-align: left;
+}
+
+.admin-work-item.active,
+.admin-work-item:hover {
+  background: #4e6f34;
+}
+
+.admin-work-item strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.admin-work-item span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.work-form {
+  display: grid;
+  gap: 14px;
+}
+
+.work-form label,
+.admin-login label {
+  display: grid;
+  gap: 7px;
+  color: #ffe78f;
+  font-weight: 900;
+}
+
+.work-form input,
+.work-form textarea,
+.work-form select,
+.admin-login input {
+  width: 100%;
+  color: var(--text);
+  border: 3px solid #0b0e0a;
+  border-radius: 4px;
+  padding: 10px 12px;
+  background: #242b21;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.08), 3px 3px 0 #080b07;
+  outline: none;
+}
+
+.work-form textarea {
+  resize: vertical;
+}
+
+.upload-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.admin-button {
+  min-height: 44px;
+  border: 4px solid #11150f;
+  padding: 8px 14px;
+  color: #fff5c1;
+  background: #8f1c1c;
+  box-shadow: inset 0 2px rgba(255,255,255,0.16), 4px 4px 0 #0b0d0a;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.admin-button.small {
+  min-height: 38px;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+.admin-button.save {
+  justify-self: start;
+  margin-top: 8px;
+}
+
+.admin-button.danger {
+  background: #4a2222;
+}
+
+.admin-button:disabled {
+  filter: grayscale(0.7);
+  opacity: 0.62;
+  cursor: wait;
+}
+
+.upload-progress {
+  position: relative;
+  min-height: 34px;
+  overflow: hidden;
+  border: 3px solid #0b0e0a;
+  background: #161c14;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.08), 3px 3px 0 #080b07;
+}
+
+.upload-progress span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: repeating-linear-gradient(90deg, #9d2020 0 18px, #e13731 18px 34px);
+  box-shadow: 0 0 18px rgba(255,56,50,0.7);
+  transition: width 0.16s linear;
+}
+
+.upload-progress strong {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 10px;
+  color: #fff5c1;
+  text-shadow: 2px 2px 0 #080b07;
+  font-size: 13px;
+}
+
+.admin-message {
+  min-height: 22px;
+  margin: 0;
+  color: #ffe78f;
+}
+
+@media (max-width: 920px) {
+  .admin-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .upload-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Match the public site's editorial dark interface. */
+.admin-shell { width: min(1240px,calc(100% - 44px)); padding-top: 54px; }
+.admin-login,.admin-list-panel,.admin-editor { border: 1px solid var(--line); background: var(--panel); box-shadow: none; }
+.admin-login { max-width: 620px; margin: 70px auto; padding: clamp(28px,5vw,54px); }
+.admin-login h1 { margin: 0 0 18px; font-size: clamp(38px,6vw,62px); letter-spacing: -.05em; }
+.admin-security-note { color: #717a70; }
+.admin-grid { grid-template-columns: 340px 1fr; gap: 1px; border: 1px solid var(--line); background: var(--line); }
+.admin-list-panel,.admin-editor { border: 0; padding: clamp(22px,3vw,38px); }
+.admin-head { margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.admin-head h2 { font-size: clamp(27px,4vw,42px); letter-spacing: -.04em; }
+.admin-work-list { gap: 3px; }
+.admin-work-item { border: 1px solid transparent; padding: 12px; color: var(--text); background: transparent; box-shadow: none; }
+.admin-work-item.active,.admin-work-item:hover { border-color: var(--line); border-left-color: var(--redstone); background: rgba(255,255,255,.035); }
+.work-form label,.admin-login label { color: var(--muted); font-size: 13px; font-weight: 600; }
+.work-form input,.work-form textarea,.work-form select,.admin-login input { border: 1px solid var(--line); border-radius: 0; padding: 12px 13px; color: var(--text); background: #0f130f; box-shadow: none; }
+.work-form input:focus,.work-form textarea:focus,.work-form select:focus,.admin-login input:focus { border-color: rgba(239,66,55,.65); box-shadow: 0 0 0 3px rgba(239,66,55,.1); }
+.admin-button { min-height: 42px; border: 1px solid rgba(239,66,55,.65); padding: 9px 15px; color: #fff; background: rgba(239,66,55,.16); box-shadow: none; font-weight: 600; }
+.admin-button:hover { background: rgba(239,66,55,.26); }
+.admin-button.danger { border-color: rgba(255,255,255,.12); color: var(--muted); background: transparent; }
+.upload-progress { border: 1px solid var(--line); background: #0f130f; box-shadow: none; }
+.upload-progress span { background: var(--redstone); box-shadow: none; }
+.upload-progress strong { color: var(--text); text-shadow: none; }
+.admin-message { color: var(--gold); }
+
+@media (max-width: 920px) {
+  .admin-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .admin-shell { width: calc(100% - 28px); padding-top: 24px; }
+  .admin-login { margin: 30px auto; }
+}

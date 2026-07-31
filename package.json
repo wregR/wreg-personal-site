@@ -1,0 +1,17 @@
+{
+  "name": "wreg-personal-site",
+  "version": "1.0.0",
+  "private": false,
+  "scripts": {
+    "local": "node local-server.mjs",
+    "dev": "npx netlify dev",
+    "deploy": "npx netlify deploy --prod --dir=."
+  },
+  "dependencies": {
+    "@netlify/blobs": "^9.1.2",
+    "@netlify/functions": "^3.1.10"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

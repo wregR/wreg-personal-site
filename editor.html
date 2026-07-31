@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>本地简历编辑｜wreg</title>
+    <link rel="stylesheet" href="editor.css" />
+  </head>
+  <body>
+    <header class="editor-header">
+      <div><p>LOCAL CONTENT EDITOR</p><h1>个人主页资料编辑</h1></div>
+      <nav><a href="index.html" target="_blank">打开主页预览 ↗</a><a href="archive.html">红石档案馆</a></nav>
+    </header>
+
+    <main class="editor-layout">
+      <aside class="editor-help">
+        <strong>这个入口怎样工作？</strong>
+        <p>“保存本机草稿”只修改当前浏览器里的预览，不会直接改动项目文件，也不会上传到网络。</p>
+        <p>确认内容后，可以导出新的 <code>site-content.js</code>，用它替换项目 <code>content</code> 文件夹中的同名文件，成为永久内容。</p>
+        <ol>
+          <li>修改常用字段或完整数据。</li>
+          <li>保存本机草稿并打开主页查看。</li>
+          <li>确认后导出JS数据文件。</li>
+        </ol>
+        <div id="status" class="status" role="status">尚未保存本次修改</div>
+      </aside>
+
+      <section class="editor-main">
+        <form id="basicForm" class="basic-form">
+          <div class="section-title"><span>01</span><div><h2>常用个人资料</h2><p>这些字段会自动同步到下方完整数据。</p></div></div>
+          <div class="form-grid">
+            <label><span>展示名称</span><input id="name" autocomplete="name" /></label>
+            <label><span>真实姓名（可留空）</span><input id="realName" autocomplete="name" /></label>
+            <label class="wide"><span>首页身份标题</span><input id="headline" /></label>
+            <label class="wide"><span>个人摘要</span><textarea id="summary" rows="5"></textarea></label>
+            <label><span>大学</span><input id="university" /></label>
+            <label><span>学院</span><input id="school" /></label>
+            <label><span>阶段</span><input id="degree" /></label>
+            <label><span>邮箱</span><input id="email" type="email" autocomplete="email" /></label>
+            <label class="wide"><span>研究方向</span><input id="researchDirection" /></label>
+          </div>
+        </form>
+
+        <section class="json-section">
+          <div class="section-title"><span>02</span><div><h2>完整资料与作品</h2><p>作品标题、说明、链接、经历和科研信息都可以在这里调整。</p></div></div>
+          <textarea id="jsonEditor" class="json-editor" spellcheck="false" aria-label="完整网站资料JSON"></textarea>
+          <p class="validation" id="validation">JSON格式正确</p>
+        </section>
+
+        <section class="action-bar">
+          <button id="saveButton" class="primary" type="button">保存本机草稿</button>
+          <button id="exportJsButton" type="button">导出 site-content.js</button>
+          <button id="exportJsonButton" type="button">导出 JSON 备份</button>
+          <label class="file-button">导入 JSON<input id="importInput" type="file" accept="application/json,.json" /></label>
+          <button id="resetButton" class="danger" type="button">恢复项目默认内容</button>
+        </section>
+      </section>
+    </main>
+
+    <script src="content/site-content.js"></script>
+    <script src="editor.js"></script>
+  </body>
+</html>

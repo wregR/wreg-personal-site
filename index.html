@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="wreg 的 Minecraft 技术创作者与社区建设者个人简介" />
+    <meta name="theme-color" content="#090b09" />
+    <title>wreg｜Minecraft技术创作者与社区建设者</title>
+    <link rel="stylesheet" href="home.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#profile">跳到个人简介</a>
+    <header class="portal-header">
+      <a class="portal-brand" href="index.html" aria-label="wreg个人简介">
+        <span class="brand-cube" aria-hidden="true"></span>
+        <span><strong>wreg</strong><small>Minecraft Creator</small></span>
+      </a>
+      <nav class="portal-nav" aria-label="网站主导航">
+        <a class="is-current" href="index.html">简介</a>
+        <a href="archive.html">MC档案馆</a>
+        <a href="research.html">科研</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="mc-hero" aria-labelledby="visualTitle">
+        <div class="scene-backdrop">
+          <img class="jungle-scene" src="assets/images/hero/dingy-jungle.png" alt="Minecraft丛林场景" />
+          <div class="scene-vignette" aria-hidden="true"></div>
+          <div class="minecraft-word" aria-hidden="true">MINECRAFT</div>
+          <img class="exhibition-mark" src="assets/images/hero/the-exhibitation.webp" alt="Minecraft The Exhibition" />
+        </div>
+        <img class="player-character" src="assets/images/wreg-skin.png" alt="wreg的Minecraft人物形象" />
+        <div class="hero-signature">
+          <p>REDSTONE · STORAGE TECH · COMMUNITY</p>
+          <h1 id="visualTitle">wreg</h1>
+          <span>Minecraft技术创作者与社区建设者</span>
+        </div>
+      </section>
+
+      <section class="work-carousel" aria-label="Minecraft红石作品自动轮播">
+        <div id="carouselTrack" class="carousel-track"></div>
+        <div id="carouselProgress" class="carousel-progress" aria-hidden="true"></div>
+      </section>
+
+      <section id="profile" class="profile-intro content-shell">
+        <p class="section-kicker">PROFILE / WREG</p>
+        <h2 id="profileTitle"></h2>
+        <p id="profilePositioning" class="positioning"></p>
+        <div id="profileIntroduction" class="introduction-copy"></div>
+      </section>
+
+      <div id="profileSections" class="profile-sections"></div>
+
+      <section class="tag-section content-shell">
+        <p class="section-kicker">IDENTITY TAGS</p>
+        <h2>个人标签</h2>
+        <div id="profileTags" class="profile-tags"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 wreg</span>
+      <div id="footerLinks"></div>
+    </footer>
+
+    <script src="content/site-content.js"></script>
+    <script src="home.js"></script>
+  </body>
+</html>
