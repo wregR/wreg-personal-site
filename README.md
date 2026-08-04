@@ -2,6 +2,8 @@
 
 一个以 Minecraft 红石技术为主线的个人网站，包含三个公开页面：个人简介、红石档案馆与科研。旧的 `redstone-gallery.netlify.app` 站点不属于本项目的部署目标，也不会被本项目改动。
 
+**在线访问：** [https://wreg-personal-site.netlify.app](https://wreg-personal-site.netlify.app)
+
 ## 页面
 
 - `index.html`：wreg 的 Minecraft 技术创作、社群建设与作品轮播。
