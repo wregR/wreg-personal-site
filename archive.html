@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN" data-host="pages">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f6">
+  <title>红石档案馆｜wreg</title>
+  <meta name="description" content="按类型搜索 Minecraft 红石储电作品、技术参数、图片、投影与下载资料。">
+  <link rel="canonical" href="https://wregr.github.io/wreg-personal-site/archive.html">
+  <meta property="og:title" content="红石档案馆｜wreg">
+  <meta property="og:description" content="按类型搜索 Minecraft 红石储电作品、技术参数、图片、投影与下载资料。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wregr.github.io/wreg-personal-site/archive.html">
+  <meta property="og:image" content="https://wregr.github.io/wreg-personal-site/assets/covers/BV1N5pj67EXD.webp">
+  <link rel="icon" href="assets/mark.svg">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body data-page="archive">
+  <a class="skip-link" href="#main">跳到内容</a>
+  <header id="siteHeader" class="top"><div class="shell"><a href="index.html">wreg</a></div></header>
+  <main id="main">
+    <section class="archive-header">
+      <div class="shell archive-grid">
+        <div>
+          <p class="eyebrow">REDSTONE ARCHIVE</p>
+          <h1>红石档案馆</h1>
+          <p class="lead">按机器类型查找储电、物流、矿车和编码系统的图片、技术参数与下载资料。</p>
+          <label class="search"><svg aria-hidden="true" class="icon"><use href="#i-search"/></svg><input type="search" id="searchInput" aria-label="搜索作品、标签、功能或版本" placeholder="搜索作品、标签、功能或版本" autocomplete="off"></label>
+        </div>
+        <img src="assets/images/web/rstl-51.webp" alt="Minecraft 物盒整流装置" width="1000" height="1000">
+      </div>
+    </section>
+    <section class="band">
+      <div class="shell layout" id="library">
+        <aside class="sidebar" aria-label="作品分类">
+          <h2>机器分类</h2>
+          <nav id="categoryNav" aria-label="按机器分类"></nav>
+        </aside>
+        <section class="content-panel">
+          <div id="listView">
+            <div class="section-row">
+              <h2 id="pageTitle">全部红石作品</h2>
+              <span id="resultCount" role="status"></span>
+            </div>
+            <div id="gallery" class="gallery"><p class="empty">正在读取档案…</p></div>
+          </div>
+          <article id="detailView" class="detail" hidden></article>
+          <div id="related" hidden>
+            <div class="section-row"><h2>相关视频</h2><a class="more" href="videos.html">全部视频 <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a></div>
+            <div class="gallery" id="archiveVideos"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer id="siteFooter"></footer>
+  <noscript>此页的作品预览需要 JavaScript。可直接查看 <a href="https://space.bilibili.com/71156929">B 站空间</a> 和 <a href="https://github.com/wregR">GitHub</a>。</noscript>
+  <script src="content/site-content.js"></script>
+  <script src="site.js"></script>
+  <script src="content/videos.js"></script>
+  <script src="content/covers.js"></script>
+  <script src="content/archive.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

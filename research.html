@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN" data-host="pages">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f6">
+  <title>科研与开源｜wreg</title>
+  <meta name="description" content="西北工业大学航空学院，无人系统智能感知与规划。研究主题、GitHub 公开仓库和论文。">
+  <link rel="canonical" href="https://wregr.github.io/wreg-personal-site/research.html">
+  <meta property="og:title" content="科研与开源｜wreg">
+  <meta property="og:description" content="西北工业大学航空学院，无人系统智能感知与规划。研究主题、GitHub 公开仓库和论文。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wregr.github.io/wreg-personal-site/research.html">
+  <meta property="og:image" content="https://wregr.github.io/wreg-personal-site/assets/covers/BV1uKpj6XEjT.webp">
+  <link rel="icon" href="assets/mark.svg">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body data-page="research">
+  <a class="skip-link" href="#main">跳到内容</a>
+  <header id="siteHeader" class="top"><div class="shell"><a href="index.html">wreg</a></div></header>
+  <main id="main">
+    <section class="research-head">
+      <div class="shell research-grid">
+        <div>
+          <p class="eyebrow">RESEARCH</p>
+          <h1 id="researchTitle">无人系统智能感知与规划</h1>
+          <p class="lead" id="researchDescription"></p>
+          <p class="affiliation" id="affiliation"></p>
+          <div class="contact">
+            <a class="more" id="researchEmail"></a>
+            <a class="more" data-social="github" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-github"/></svg>wregR <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+          </div>
+        </div>
+        <figure class="flight-map">
+          <img src="assets/flight.svg" alt="风电场内不同巡检点之间的规划航线示意图" width="530" height="302">
+          <figcaption class="mono">风电场巡检 · 航线示意</figcaption>
+        </figure>
+      </div>
+      <div id="researchTopics" class="shell topics"></div>
+    </section>
+    <section class="projects band" id="projects" aria-labelledby="repoTitle">
+      <div class="shell">
+        <div class="section-row">
+          <h2 id="repoTitle"><svg aria-hidden="true" class="icon"><use href="#i-github"/></svg>GitHub 公开项目</h2>
+          <span class="sync" id="repoStatus"></span>
+          <a class="more" data-social="github" target="_blank" rel="noopener noreferrer">GitHub 主页 <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+        </div>
+        <div class="filter-row">
+          <div class="filters" id="projectFilters" role="group" aria-label="项目类别"></div>
+          <label class="search"><svg aria-hidden="true" class="icon"><use href="#i-search"/></svg><input type="search" id="projectSearch" aria-label="搜索仓库、简介或语言" placeholder="搜索仓库、简介或语言" autocomplete="off"></label>
+        </div>
+        <div class="result-bar">
+          <span id="projectCount" role="status"></span>
+          <select id="projectOrder" aria-label="项目排序">
+            <option value="date">最近推送</option><option value="stars">星标最多</option><option value="name">项目名称</option>
+          </select>
+        </div>
+        <div id="opensourceProjects" class="grid3 repos"></div>
+        <details id="pastProjects" hidden>
+          <summary>其他项目记录</summary>
+          <p>以下项目保留了原有介绍，当前公开仓库列表中没有对应的链接。</p>
+          <div class="grid3 repos"></div>
+        </details>
+      </div>
+    </section>
+    <section class="band papers" id="papers">
+      <div class="shell"><h2>论文成果</h2><div id="publicationList"></div></div>
+    </section>
+  </main>
+  <footer id="siteFooter"></footer>
+  <noscript>此页的作品预览需要 JavaScript。可直接查看 <a href="https://space.bilibili.com/71156929">B 站空间</a> 和 <a href="https://github.com/wregR">GitHub</a>。</noscript>
+  <script src="content/site-content.js"></script>
+  <script src="site.js"></script>
+  <script src="research.js"></script>
+  <script src="content/repos.js"></script>
+  <script src="projects.js"></script>
+</body>
+</html>
