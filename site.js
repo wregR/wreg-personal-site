@@ -170,51 +170,91 @@ function initDialog(dialog) {
 }
 
 function syncFeed(name, bundled, render, valid, backup) {
-  const key = "wreg-public-" + name + "-v1";
+  const key = "wreg-public-" + name + "-v2";
   const interval = name === "github" ? 300000 : 3600000;
-  let current = bundled;
   const good = data => Array.isArray(data?.items) && data.items.every(valid) && Number.isFinite(Date.parse(data.updatedAt));
-  try {
-    const saved = JSON.parse(localStorage.getItem(key));
-    if (good(saved) && Date.parse(saved.updatedAt) > Date.parse(current.updatedAt)) current = saved;
-  } catch {}
-  let pending = false;
-  let lastCheck = 0;
-  render(current, "cached");
-  if (staticHost && !backup) return;
+  let current = bundled;
+  let resume = 0, pending = false, timer;
+  if (staticHost && !backup) { render(current, "cached"); return; }
+
+  // Share the last complete feed and any cooldown across pages and tabs.
+  function restore() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      if (good(saved?.feed) && Date.parse(saved.feed.updatedAt) >= Date.parse(current.updatedAt)) {
+        current = saved.feed;
+        resume = Math.max(resume, Number(saved.retryAt) || 0);
+      }
+    } catch {}
+  }
+  function persist() {
+    try { localStorage.setItem(key, JSON.stringify({ feed: current, retryAt: resume })); } catch {}
+  }
+  function nextCheck() {
+    const expires = current === bundled ? 0 : Date.parse(current.updatedAt) + interval;
+    return Math.max(resume, expires);
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (!document.hidden) timer = setTimeout(refresh, Math.max(1000, nextCheck() - Date.now()));
+  }
   async function requestFeed() {
     if (staticHost) return backup();
     try {
-      const response = await fetch("/api/" + name, { signal: AbortSignal.timeout(14000), headers: { Accept: "application/json" } });
-      if (!response.ok) throw Error("Feed unavailable");
+      const response = await fetch("/api/" + name, {
+        cache: "no-cache", signal: AbortSignal.timeout(14000), headers: { Accept: "application/json" }
+      });
+      const retry = Number(response.headers.get("retry-after"));
+      if (!response.ok) {
+        const error = Error("Feed unavailable");
+        if (retry) error.retryAt = Date.now() + retry * 1000;
+        throw error;
+      }
       const data = await response.json();
       if (!good(data)) throw Error("Invalid feed");
       return data;
     } catch (error) {
-      if (!backup) throw error;
+      if (error.retryAt || !backup) throw error;
       return backup();
     }
   }
-  async function refresh() {
-    if (pending || document.hidden || Date.now() - lastCheck < interval) return;
-    pending = true;
-    lastCheck = Date.now();
+  async function load() {
+    restore();
+    if (Date.now() < nextCheck()) {
+      render(current, resume > Date.now() ? "offline" : "synced");
+      return;
+    }
     try {
       const data = await requestFeed();
       if (!good(data)) throw Error("Invalid feed");
-      if (Date.parse(data.updatedAt) >= Date.parse(current.updatedAt)) {
-        current = data;
-        try { localStorage.setItem(key, JSON.stringify(data)); } catch {}
-      }
-      render(current, Date.now() - Date.parse(current.updatedAt) > interval * 2 ? "cached" : "synced");
-    } catch {
+      current = data;
+      resume = 0;
+      // A stale intermediary response shouldn't cause an immediate retry loop.
+      if (Date.parse(current.updatedAt) + interval <= Date.now()) resume = Date.now() + interval;
+      persist();
+      render(current, resume ? "cached" : "synced");
+    } catch (error) {
+      resume = error.retryAt || Date.now() + Math.min(interval, 120000);
+      persist();
       render(current, "offline");
-    } finally { pending = false; }
+    }
   }
+  async function refresh() {
+    if (pending || document.hidden) return;
+    pending = true;
+    try {
+      if (navigator.locks) await navigator.locks.request(key, load);
+      else await load();
+    } finally {
+      pending = false;
+      schedule();
+    }
+  }
+  restore();
+  render(current, "cached");
   refresh();
-  setInterval(refresh, interval);
   document.addEventListener("visibilitychange", refresh);
-  window.addEventListener("online", () => { lastCheck = 0; refresh(); });
+  window.addEventListener("online", refresh);
 }
 function syncLabel(el, feed, status) {
   if (!el) return;

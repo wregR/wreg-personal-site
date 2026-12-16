@@ -110,6 +110,6 @@
   }, r => Number.isInteger(r?.id) && /^[a-z\d_.-]+$/i.test(r.name) && Array.isArray(r.topics) && Number.isFinite(Date.parse(r.pushedAt)),
   async () => {
     const { publicRepositories } = await import("./content/github.js");
-    return publicRepositories(fetch, AbortSignal.timeout(8000));
+    return publicRepositories(fetch, AbortSignal.timeout(12500));
   });
 })();

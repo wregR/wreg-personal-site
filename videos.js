@@ -82,7 +82,7 @@
     for (const b of $("#videoChoice").children) b.onclick = () => { mode = b.dataset.mode; render(); };
   } else {
     const params = new URLSearchParams(location.search);
-    search.value = params.get("q") || "";
+    if (params.has("q")) search.value = params.get("q");
     if (tags.includes(params.get("category"))) mode = params.get("category");
     for (const label of tags) {
       const b = make("button", "", label);

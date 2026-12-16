@@ -9,7 +9,16 @@ export async function publicRepositories(get = fetch, signal) {
     const response = await get(url, {
       signal, credentials: "omit", referrerPolicy: "no-referrer", headers: { Accept: "application/vnd.github+json" },
     });
-    if (!response.ok) throw Error("GitHub " + response.status);
+    if (!response.ok) {
+      const error = Error("GitHub " + response.status);
+      if ([403, 429].includes(response.status)) {
+        const retry = Number(response.headers.get("retry-after")) * 1000;
+        const reset = response.headers.get("x-ratelimit-remaining") === "0" ?
+          Number(response.headers.get("x-ratelimit-reset")) * 1000 : 0;
+        error.retryAt = Math.max(Date.now() + Math.max(60000, retry || 0), reset || 0) + 1000;
+      }
+      throw error;
+    }
     const data = await response.json();
     if (!Array.isArray(data)) throw Error("Invalid GitHub response");
     for (const repo of data) {

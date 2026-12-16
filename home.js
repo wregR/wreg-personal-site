@@ -4,8 +4,7 @@
   $('meta[name="description"]').content = site.description;
   $("#introBio").textContent = identity.intro;
   if (identity.name !== "wreg") $(".wordmark").textContent = identity.name;
-  $(".job").textContent = identity.headline === "Minecraft技术创作者与社区建设者" ?
-    "Minecraft 红石技术创作者" : identity.headline;
+  $(".job").textContent = identity.headline;
   $("#bioTitle").textContent = minecraft.title;
   $("#bioSummary").textContent = identity.summary || minecraft.positioning;
   for (const p of minecraft.introduction) $("#profileIntroduction").append(make("p", "", p));
@@ -30,6 +29,15 @@
         const list = make("ul");
         for (const item of b.bullets) list.append(make("li", "", item));
         article.append(list);
+      }
+      if (b.videos?.length) {
+        const links = make("div", "related-links");
+        for (const clip of b.videos) {
+          const a = linkTo("videos.html#watch/" + encodeURIComponent(clip.id), clip.label, "more");
+          a.prepend(icon("play"));
+          links.append(a);
+        }
+        article.append(links);
       }
       row.append(article);
     }
