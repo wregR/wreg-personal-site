@@ -1,144 +1,129 @@
-const STORAGE_KEY = "wreg-personal-site-content-v1";
-
-function clone(value) {
-  return JSON.parse(JSON.stringify(value));
-}
-
-function readContent() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (parsed.site?.schemaVersion === 3 && Array.isArray(parsed.minecraft?.sections)) return parsed;
-    }
-    return clone(window.WREG_SITE_CONTENT);
-  } catch (error) {
-    console.warn("本地资料读取失败，已使用项目默认内容。", error);
-    return clone(window.WREG_SITE_CONTENT);
+(() => {
+  const { minecraft, identity, site, works } = content;
+  document.title = site.title;
+  $('meta[name="description"]').content = site.description;
+  $("#introBio").textContent = identity.intro;
+  if (identity.name !== "wreg") $(".wordmark").textContent = identity.name;
+  $(".job").textContent = identity.headline;
+  $("#bioTitle").textContent = minecraft.title;
+  $("#bioSummary").textContent = identity.summary || minecraft.positioning;
+  for (const p of minecraft.introduction) $("#profileIntroduction").append(make("p", "", p));
+  for (const point of minecraft.milestones) {
+    const li = make("li");
+    const url = "videos.html#watch/" + encodeURIComponent(point.id);
+    const a = linkTo(url, point.title);
+    a.append(icon("arrow"));
+    li.append(make("span", "mono", point.year), a);
+    $("#milestones").append(li);
   }
-}
-
-function element(tag, className, value) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (value !== undefined) node.textContent = value;
-  return node;
-}
-
-function renderIntroduction(profile) {
-  document.getElementById("profileTitle").textContent = profile.title;
-  document.getElementById("profilePositioning").textContent = profile.positioning;
-  const container = document.getElementById("profileIntroduction");
-  container.replaceChildren(...profile.introduction.map((paragraph) => element("p", "", paragraph)));
-}
-
-function renderProfileSections(sections) {
-  const container = document.getElementById("profileSections");
-  container.replaceChildren(...sections.map((section) => {
-    const wrapper = element("section", "profile-section content-shell");
-    const heading = element("header", "profile-section-heading");
-    heading.append(element("span", "section-number", section.number), element("h2", "", section.title));
-    const grid = element("div", "profile-block-grid");
-    section.blocks.forEach((block) => {
-      const article = element("article", "profile-block");
-      article.append(element("h3", "", block.title));
-      (block.paragraphs || []).forEach((paragraph) => article.append(element("p", "", paragraph)));
-      if (block.bullets?.length) {
-        const list = element("ul", "profile-list");
-        block.bullets.forEach((item) => list.append(element("li", "", item)));
+  for (const s of minecraft.sections) {
+    const row = make("details", "profile-section");
+    const summary = make("summary");
+    summary.append(make("span", "mono", s.number), make("span", "", s.title), icon("down"));
+    row.append(summary);
+    for (const b of s.blocks) {
+      const article = make("article");
+      article.append(make("h4", "", b.title));
+      for (const p of b.paragraphs || []) article.append(make("p", "", p));
+      if (b.bullets?.length) {
+        const list = make("ul");
+        for (const item of b.bullets) list.append(make("li", "", item));
         article.append(list);
       }
-      grid.append(article);
-    });
-    wrapper.append(heading, grid);
-    return wrapper;
-  }));
-}
-
-function renderTags(tags) {
-  const container = document.getElementById("profileTags");
-  container.replaceChildren(...tags.map((tag) => element("span", "profile-tag", tag)));
-}
-
-function renderFooterLinks(links) {
-  const container = document.getElementById("footerLinks");
-  container.replaceChildren(...links.map((item) => {
-    const link = element("a", "", item.label);
-    link.href = item.url;
-    link.target = "_blank";
-    link.rel = "noreferrer";
-    return link;
-  }));
-}
-
-function createCarousel(works) {
-  const track = document.getElementById("carouselTrack");
-  const progress = document.getElementById("carouselProgress");
-  const slides = works.map((work, index) => {
-    const slide = element("div", "carousel-slide");
-    const image = document.createElement("img");
-    image.src = work.image;
-    image.alt = `Minecraft红石作品渲染图 ${index + 1}`;
-    image.decoding = "async";
-    if (index > 1) image.loading = "lazy";
-    slide.append(image);
-    return slide;
-  });
-  if (!slides.length) return;
-  const loopClones = slides.slice(0, Math.min(5, slides.length)).map((slide) => slide.cloneNode(true));
-  track.replaceChildren(...slides, ...loopClones);
-  progress.replaceChildren(...slides.map(() => element("span", "")));
-
-  let index = 0;
-  let timer = 0;
-  let paused = false;
-  const dots = [...progress.children];
-
-  function visibleCount() {
-    if (window.matchMedia("(max-width: 640px)").matches) return 2;
-    if (window.matchMedia("(max-width: 900px)").matches) return 3;
-    return 5;
-  }
-
-  function show(next, animated = true) {
-    track.classList.toggle("without-transition", !animated);
-    track.style.transform = `translate3d(${-next * (100 / visibleCount())}%, 0, 0)`;
-    dots.forEach((dot, dotIndex) => dot.classList.toggle("is-active", dotIndex === next % slides.length));
-    index = next;
-  }
-
-  function advance() {
-    if (!paused) show(index + 1, true);
-  }
-
-  function start() {
-    window.clearInterval(timer);
-    timer = window.setInterval(advance, 5200);
-  }
-
-  track.addEventListener("transitionend", () => {
-    if (index === slides.length) {
-      show(0, false);
-      requestAnimationFrame(() => track.classList.remove("without-transition"));
+      if (b.videos?.length) {
+        const links = make("div", "related-links");
+        for (const clip of b.videos) {
+          const a = linkTo("videos.html#watch/" + encodeURIComponent(clip.id), clip.label, "more");
+          a.prepend(icon("play"));
+          links.append(a);
+        }
+        article.append(links);
+      }
+      row.append(article);
     }
-  });
-  window.addEventListener("resize", () => show(index, false));
-  const carousel = document.querySelector(".work-carousel");
-  carousel.addEventListener("mouseenter", () => { paused = true; });
-  carousel.addEventListener("mouseleave", () => { paused = false; });
-  document.addEventListener("visibilitychange", () => {
-    paused = document.hidden;
-    if (!document.hidden) start();
-  });
-  show(0, false);
-  start();
-}
+    $("#profileSections").append(row);
+  }
+  for (const tag of minecraft.tags) $("#profileTags").append(make("span", "tag", tag));
 
-const content = readContent();
-document.title = content.site.title;
-document.querySelector('meta[name="description"]').content = content.site.description;
-renderIntroduction(content.minecraft);
-renderProfileSections(content.minecraft.sections);
-renderTags(content.minecraft.tags);
-renderFooterLinks(content.links);
-createCarousel(content.works);
+  const viewer = $(".viewer");
+  if (!works.length) { viewer.hidden = true; return; }
+  const dlg = $("#lightbox");
+  const img = $("#machine");
+  const auto = $("#autoWork");
+  const original = w => safeURL(w.image);
+  const preview = w => /^assets\/images\/works\/(rstl|v1201)-\d+\.png$/.test(w.image)
+    ? w.image.replace("/works/", "/web/").replace(".png", ".webp") : original(w);
+  let index = 0;
+  let timer;
+  let playing = !reducedMotion.matches;
+  let visible = true;
+  function show(i) {
+    index = (i + works.length) % works.length;
+    const work = works[index];
+    const label = work.id.toUpperCase();
+    const title = work.title || "Minecraft 红石机械 · " + label;
+    const progress = two(index + 1) + " / " + two(works.length);
+    if (img.src !== new URL(preview(work), document.baseURI).href) {
+      img.src = preview(work);
+      if (!reducedMotion.matches) img.animate([{ opacity: 0.4 }, { opacity: 1 }], 320);
+    }
+    img.onerror = () => { img.onerror = null; img.src = original(work); };
+    img.alt = title;
+    const caption = $("#workLabel");
+    caption.textContent = label;
+    if (work.video) {
+      const a = linkTo("videos.html#watch/" + encodeURIComponent(work.video), work.title, "work-related");
+      a.prepend(icon("play"));
+      caption.append(a);
+    }
+    $("#workIndex").textContent = progress;
+    if (dlg.open) {
+      $("#fullImage").src = original(work);
+      $("#fullImage").alt = title;
+      $("#workName").textContent = title;
+      $("#lightbox .mono").textContent = progress;
+    }
+  }
+  function schedule() {
+    clearInterval(timer);
+    const label = playing ? "暂停轮播" : "自动轮播";
+    auto.title = label;
+    auto.setAttribute("aria-label", label);
+    auto.replaceChildren(icon(playing ? "pause" : "play"));
+    if (playing && visible && !document.hidden && works.length > 1) {
+      timer = setInterval(() => {
+        if (!document.querySelector("dialog[open]") && !$(".drawing").matches(":hover, :focus-within")) show(index + 1);
+      }, 8000);
+    }
+  }
+  function step(delta) { playing = false; schedule(); show(index + delta); }
+  $("#previousWork").onclick = $("#lightbox .prev").onclick = () => step(-1);
+  $("#nextWork").onclick = $("#lightbox .next").onclick = () => step(1);
+  auto.onclick = () => { playing = !playing; schedule(); };
+  reducedMotion.addEventListener("change", () => { if (reducedMotion.matches) { playing = false; schedule(); } });
+  document.addEventListener("visibilitychange", schedule);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(viewer);
+  $("#zoomWork").onclick = () => { dlg.showModal(); show(index); };
+  initDialog(dlg);
+  dlg.addEventListener("close", () => { $("#fullImage").removeAttribute("src"); schedule(); });
+  for (const target of [viewer, dlg]) {
+    target.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") step(-1);
+      if (e.key === "ArrowRight") step(1);
+    });
+  }
+  let start;
+  const drawing = $("#drawing");
+  drawing.addEventListener("pointerdown", e => { start = e; });
+  drawing.addEventListener("pointercancel", () => { start = null; });
+  drawing.addEventListener("pointerup", e => {
+    if (!start || Math.abs(e.clientX - start.clientX) < 45) return;
+    step(e.clientX < start.clientX ? 1 : -1);
+    start = null;
+    const block = event => event.stopPropagation();
+    drawing.addEventListener("click", block, { capture: true, once: true });
+    setTimeout(() => drawing.removeEventListener("click", block, true), 450);
+  });
+  show(0);
+  schedule();
+})();

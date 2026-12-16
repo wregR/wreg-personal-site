@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f6">
+  <title>视频作品｜wreg</title>
+  <meta name="description" content="在这里看 wreg 的 Minecraft 红石、储电教学、原创动画和校园记录，按主题或 BV 号查找视频。">
+  <link rel="canonical" href="https://wreg-personal-site.netlify.app/videos">
+  <meta property="og:title" content="视频作品｜wreg">
+  <meta property="og:description" content="在这里看 wreg 的 Minecraft 红石、储电教学、原创动画和校园记录，按主题或 BV 号查找视频。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wreg-personal-site.netlify.app/videos">
+  <meta property="og:image" content="https://wreg-personal-site.netlify.app/assets/covers/BV17fyAziEj2.webp">
+  <link rel="icon" href="assets/mark.svg">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body data-page="videos">
+  <a class="skip-link" href="#main">跳到内容</a>
+  <header id="siteHeader" class="top"><div class="shell"><a href="index.html">wreg</a></div></header>
+  <main id="main">
+    <section class="shell catalog">
+      <div class="page-heading">
+        <div><p class="eyebrow">BILIBILI</p><h1>视频作品</h1></div>
+        <a class="button" data-social="bili" href="https://space.bilibili.com/71156929" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-bili"/></svg>B 站个人空间 <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
+      </div>
+      <div class="filter-row">
+        <div class="filters" id="videoFilters" role="group" aria-label="视频分类"></div>
+        <label class="search"><svg aria-hidden="true" class="icon"><use href="#i-search"/></svg><input type="search" id="videoSearch" aria-label="搜索标题或 BV 号" placeholder="搜索标题或 BV 号" autocomplete="off"></label>
+      </div>
+      <div class="result-bar">
+        <span id="videoCount" role="status"></span><span id="videoStatus" class="sync"></span>
+        <select id="videoOrder" aria-label="视频排序"><option value="recent">最新发布</option><option value="popular">最多播放</option><option value="old">最早发布</option></select>
+      </div>
+      <div class="videos grid3" id="videoList"></div>
+      <button id="loadVideos" class="button center" hidden>加载更多 <svg aria-hidden="true" class="icon"><use href="#i-down"/></svg></button>
+    </section>
+  </main>
+  <footer id="siteFooter"></footer>
+  <noscript>此页的作品预览需要 JavaScript。可直接查看 <a href="https://space.bilibili.com/71156929">B 站空间</a> 和 <a href="https://github.com/wregR">GitHub</a>。</noscript>
+  <script src="content/site-content.js"></script>
+  <script src="site.js"></script>
+  <script src="content/videos.js"></script>
+  <script src="content/covers.js"></script>
+  <script src="videos.js"></script>
+</body>
+</html>

@@ -1,66 +1,80 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="wreg 在西北工业大学航空学院的无人系统智能感知与规划研究。" />
-    <meta name="theme-color" content="#090b09" />
-    <title>科研｜wreg</title>
-    <link rel="stylesheet" href="home.css" />
-  </head>
-  <body>
-    <a class="skip-link" href="#researchMain">跳到科研内容</a>
-    <header class="portal-header">
-      <a class="portal-brand" href="index.html" aria-label="wreg个人简介">
-        <span class="brand-cube" aria-hidden="true"></span>
-        <span><strong>wreg</strong><small>Research</small></span>
-      </a>
-      <nav class="portal-nav" aria-label="网站主导航">
-        <a href="index.html">简介</a>
-        <a href="archive.html">MC档案馆</a>
-        <a class="is-current" href="research.html">科研</a>
-      </nav>
-    </header>
-
-    <main id="researchMain" class="research-main">
-      <section class="research-hero">
-        <div class="content-shell">
-          <p class="section-kicker">RESEARCH / NORTHWESTERN POLYTECHNICAL UNIVERSITY</p>
-          <h1 id="researchTitle"></h1>
-          <p id="researchDescription" class="research-lead"></p>
-          <dl class="research-facts">
-            <div><dt>大学</dt><dd id="researchUniversity"></dd></div>
-            <div><dt>学院与阶段</dt><dd id="researchSchool"></dd></div>
-            <div><dt>研究方向</dt><dd id="researchDirection"></dd></div>
-            <div><dt>邮箱</dt><dd><a id="researchEmail"></a></dd></div>
-            <div><dt>GitHub</dt><dd><a id="researchGithub" target="_blank" rel="noreferrer">github.com/wregR ↗</a></dd></div>
-          </dl>
-        </div>
-      </section>
-
-      <section class="research-content content-shell">
-        <p class="section-kicker">FOCUS AREAS</p>
-        <h2>研究主题</h2>
-        <div id="researchTopics" class="research-topic-grid"></div>
-
-        <div class="opensource-heading">
-          <div>
-            <p class="section-kicker">OPEN SOURCE / GITHUB</p>
-            <h2>公开项目</h2>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f6">
+  <title>科研与开源｜wreg</title>
+  <meta name="description" content="西北工业大学航空学院，无人系统智能感知与规划。研究主题、GitHub 公开仓库和论文。">
+  <link rel="canonical" href="https://wreg-personal-site.netlify.app/research">
+  <meta property="og:title" content="科研与开源｜wreg">
+  <meta property="og:description" content="西北工业大学航空学院，无人系统智能感知与规划。研究主题、GitHub 公开仓库和论文。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wreg-personal-site.netlify.app/research">
+  <meta property="og:image" content="https://wreg-personal-site.netlify.app/assets/covers/BV1uKpj6XEjT.webp">
+  <link rel="icon" href="assets/mark.svg">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="pages.css">
+</head>
+<body data-page="research">
+  <a class="skip-link" href="#main">跳到内容</a>
+  <header id="siteHeader" class="top"><div class="shell"><a href="index.html">wreg</a></div></header>
+  <main id="main">
+    <section class="research-head">
+      <div class="shell research-grid">
+        <div>
+          <p class="eyebrow">RESEARCH</p>
+          <h1 id="researchTitle">无人系统智能感知与规划</h1>
+          <p class="lead" id="researchDescription"></p>
+          <p class="affiliation" id="affiliation"></p>
+          <div class="contact">
+            <a class="more" id="researchEmail"></a>
+            <a class="more" data-social="github" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" class="icon"><use href="#i-github"/></svg>wregR <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
           </div>
-          <a id="githubProfileLink" class="github-profile-link" target="_blank" rel="noreferrer">查看 GitHub 主页 ↗</a>
         </div>
-        <div id="opensourceProjects" class="opensource-grid"></div>
-
-        <div class="research-placeholder">
-          <h3>论文成果入口</h3>
-          <p>该区域为后续论文预留。形成正式成果后，可在资料数据文件中添加论文状态、DOI、期刊或会议链接。</p>
+        <figure class="flight-map">
+          <img src="assets/flight.svg" alt="风电场内不同巡检点之间的规划航线示意图" width="530" height="302">
+          <figcaption class="mono">风电场巡检 · 航线示意</figcaption>
+        </figure>
+      </div>
+      <div id="researchTopics" class="shell topics"></div>
+    </section>
+    <section class="projects band" id="projects" aria-labelledby="repoTitle">
+      <div class="shell">
+        <div class="section-row">
+          <h2 id="repoTitle"><svg aria-hidden="true" class="icon"><use href="#i-github"/></svg>GitHub 公开项目</h2>
+          <span class="sync" id="repoStatus"></span>
+          <a class="more" data-social="github" target="_blank" rel="noopener noreferrer">GitHub 主页 <svg aria-hidden="true" class="icon"><use href="#i-external"/></svg></a>
         </div>
-      </section>
-    </main>
-
-    <footer class="site-footer"><span>© 2026 wreg</span><span>Unmanned Systems · Perception · Planning</span></footer>
-    <script src="content/site-content.js"></script>
-    <script src="research.js"></script>
-  </body>
+        <div class="filter-row">
+          <div class="filters" id="projectFilters" role="group" aria-label="项目类别"></div>
+          <label class="search"><svg aria-hidden="true" class="icon"><use href="#i-search"/></svg><input type="search" id="projectSearch" aria-label="搜索仓库、简介或语言" placeholder="搜索仓库、简介或语言" autocomplete="off"></label>
+        </div>
+        <div class="result-bar">
+          <span id="projectCount" role="status"></span>
+          <select id="projectOrder" aria-label="项目排序">
+            <option value="date">最近推送</option><option value="stars">星标最多</option><option value="name">项目名称</option>
+          </select>
+        </div>
+        <div id="opensourceProjects" class="grid3 repos"></div>
+        <details id="pastProjects" hidden>
+          <summary>其他项目记录</summary>
+          <p>以下项目保留了原有介绍，当前公开仓库列表中没有对应的链接。</p>
+          <div class="grid3 repos"></div>
+        </details>
+      </div>
+    </section>
+    <section class="band papers" id="papers">
+      <div class="shell"><h2>论文成果</h2><div id="publicationList"></div></div>
+    </section>
+  </main>
+  <footer id="siteFooter"></footer>
+  <noscript>此页的作品预览需要 JavaScript。可直接查看 <a href="https://space.bilibili.com/71156929">B 站空间</a> 和 <a href="https://github.com/wregR">GitHub</a>。</noscript>
+  <script src="content/site-content.js"></script>
+  <script src="site.js"></script>
+  <script src="research.js"></script>
+  <script src="content/repos.js"></script>
+  <script src="projects.js"></script>
+</body>
 </html>

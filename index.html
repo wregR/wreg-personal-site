@@ -1,70 +1,114 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="wreg 的 Minecraft 技术创作者与社区建设者个人简介" />
-    <meta name="theme-color" content="#090b09" />
-    <title>wreg｜Minecraft技术创作者与社区建设者</title>
-    <link rel="stylesheet" href="home.css" />
-  </head>
-  <body>
-    <a class="skip-link" href="#profile">跳到个人简介</a>
-    <header class="portal-header">
-      <a class="portal-brand" href="index.html" aria-label="wreg个人简介">
-        <span class="brand-cube" aria-hidden="true"></span>
-        <span><strong>wreg</strong><small>Minecraft Creator</small></span>
-      </a>
-      <nav class="portal-nav" aria-label="网站主导航">
-        <a class="is-current" href="index.html">简介</a>
-        <a href="archive.html">MC档案馆</a>
-        <a href="research.html">科研</a>
-      </nav>
-    </header>
-
-    <main>
-      <section class="mc-hero" aria-labelledby="visualTitle">
-        <div class="scene-backdrop">
-          <img class="jungle-scene" src="assets/images/hero/dingy-jungle.png" alt="Minecraft丛林场景" />
-          <div class="scene-vignette" aria-hidden="true"></div>
-          <div class="minecraft-word" aria-hidden="true">MINECRAFT</div>
-          <img class="exhibition-mark" src="assets/images/hero/the-exhibitation.webp" alt="Minecraft The Exhibition" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f6">
+  <title>wreg｜Minecraft 红石技术创作者与社区建设者</title>
+  <meta name="description" content="wreg 的个人网站。探索 Minecraft 储电与物流系统、B 站视频、红石档案、无人机路径规划与开源项目。">
+  <link rel="canonical" href="https://wreg-personal-site.netlify.app/">
+  <meta property="og:title" content="wreg｜Minecraft 红石技术创作者与社区建设者">
+  <meta property="og:description" content="wreg 的个人网站。探索 Minecraft 储电与物流系统、B 站视频、红石档案、无人机路径规划与开源项目。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wreg-personal-site.netlify.app/">
+  <meta property="og:image" content="https://wreg-personal-site.netlify.app/assets/covers/BV1zoCkzjEV8.webp">
+  <link rel="icon" href="assets/mark.svg">
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="home.css">
+  <link rel="preload" href="assets/images/web/rstl-03.webp" as="image">
+</head>
+<body data-page="index">
+  <a class="skip-link" href="#main">跳到内容</a>
+  <header id="siteHeader" class="top"><div class="shell"><a href="index.html">wreg</a></div></header>
+  <main id="main">
+    <section class="intro">
+      <div class="shell intro-grid">
+        <div class="intro-copy">
+          <div class="hello"><span class="face"><img src="assets/images/wreg-skin.png" width="188" height="367" alt=""></span>你好，我是</div>
+          <h1 class="wordmark"><img src="assets/wordmark.svg" width="335" height="96" alt="wreg"></h1>
+          <p class="job">Minecraft 红石技术创作者</p>
+          <p id="introBio" class="lead"></p>
+          <div class="actions">
+            <a class="button primary" href="#videos"><svg aria-hidden="true" class="icon"><use href="#i-play"/></svg>观看作品</a>
+            <a class="button" href="archive.html"><svg aria-hidden="true" class="icon"><use href="#i-box"/></svg>红石档案馆</a>
+          </div>
         </div>
-        <img class="player-character" src="assets/images/wreg-skin.png" alt="wreg的Minecraft人物形象" />
-        <div class="hero-signature">
-          <p>REDSTONE · STORAGE TECH · COMMUNITY</p>
-          <h1 id="visualTitle">wreg</h1>
-          <span>Minecraft技术创作者与社区建设者</span>
+        <section class="viewer" aria-label="红石作品轮播" aria-roledescription="轮播图">
+          <div class="drawing" id="drawing">
+            <i class="cross tl"></i><i class="cross tr"></i><i class="cross bl"></i><i class="cross br"></i>
+            <button type="button" class="work-zoom" id="zoomWork" aria-label="查看作品大图">
+              <img id="machine" src="assets/images/web/rstl-03.webp" width="1000" height="1000" fetchpriority="high" alt="红石机械 RSTL-03">
+              <span class="zoom-indicator"><svg aria-hidden="true" class="icon"><use href="#i-expand"/></svg></span>
+            </button>
+          </div>
+          <div class="viewer-controls">
+            <span id="workLabel" class="mono"></span>
+            <div class="tools">
+              <button id="previousWork" class="icon-btn" aria-label="上一张"><svg aria-hidden="true" class="icon"><use href="#i-left"/></svg></button>
+              <span id="workIndex" class="mono"></span>
+              <button id="nextWork" class="icon-btn" aria-label="下一张"><svg aria-hidden="true" class="icon"><use href="#i-right"/></svg></button>
+              <button id="autoWork" class="icon-btn" aria-label="暂停轮播"><svg aria-hidden="true" class="icon"><use href="#i-pause"/></svg></button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="band" id="videos" aria-labelledby="videoHeading">
+      <div class="shell">
+        <div class="section-row">
+          <h2 id="videoHeading"><svg aria-hidden="true" class="icon"><use href="#i-bili"/></svg>视频作品</h2>
+          <div class="switch" id="videoChoice">
+            <button data-mode="recent" aria-pressed="true">最新投稿</button>
+            <button data-mode="featured" aria-pressed="false">红石精选</button>
+          </div>
+          <a class="more" href="videos.html">全部视频 <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
         </div>
-      </section>
-
-      <section class="work-carousel" aria-label="Minecraft红石作品自动轮播">
-        <div id="carouselTrack" class="carousel-track"></div>
-        <div id="carouselProgress" class="carousel-progress" aria-hidden="true"></div>
-      </section>
-
-      <section id="profile" class="profile-intro content-shell">
-        <p class="section-kicker">PROFILE / WREG</p>
-        <h2 id="profileTitle"></h2>
-        <p id="profilePositioning" class="positioning"></p>
-        <div id="profileIntroduction" class="introduction-copy"></div>
-      </section>
-
-      <div id="profileSections" class="profile-sections"></div>
-
-      <section class="tag-section content-shell">
-        <p class="section-kicker">IDENTITY TAGS</p>
-        <h2>个人标签</h2>
-        <div id="profileTags" class="profile-tags"></div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <span>© 2026 wreg</span>
-      <div id="footerLinks"></div>
-    </footer>
-
-    <script src="content/site-content.js"></script>
-    <script src="home.js"></script>
-  </body>
+        <div class="videos grid3" id="videoList"></div>
+      </div>
+    </section>
+    <section class="band" id="projects" aria-labelledby="projectHeading">
+      <div class="shell">
+        <div class="section-row">
+          <h2 id="projectHeading"><svg aria-hidden="true" class="icon"><use href="#i-github"/></svg>开源项目</h2>
+          <span class="sync" id="repoStatus"></span>
+          <a class="more" href="research.html#projects">全部项目 <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div id="opensourceProjects" class="grid3 repos"></div>
+      </div>
+    </section>
+    <section class="band profile" id="profile" aria-labelledby="profileTitle">
+      <div class="shell">
+        <h2 id="profileTitle"><svg aria-hidden="true" class="icon"><use href="#i-person"/></svg>关于我</h2>
+        <div class="about">
+          <div class="portrait"><img loading="lazy" class="player" src="assets/images/wreg-skin.png" width="188" height="367" alt="wreg 的 Minecraft 角色"></div>
+          <div class="bio">
+            <h3 id="bioTitle"></h3><p id="bioSummary"></p>
+            <div id="profileIntroduction"></div>
+            <a class="more" href="research.html">科研与联系方式 <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+        <div class="dossier">
+          <div><h3>创作足迹</h3><ol id="milestones"></ol></div>
+          <div><h3>个人档案</h3><div id="profileSections"></div></div>
+        </div>
+        <details class="tags"><summary>个人标签</summary><div id="profileTags"></div></details>
+      </div>
+    </section>
+    <dialog id="lightbox" aria-label="红石作品大图">
+      <div class="dialog-head"><strong id="workName"></strong><button class="icon-btn close" aria-label="关闭大图"><svg aria-hidden="true" class="icon"><use href="#i-close"/></svg></button></div>
+      <img id="fullImage" alt="">
+      <div class="dialog-foot"><button class="icon-btn prev" aria-label="上一张"><svg aria-hidden="true" class="icon"><use href="#i-left"/></svg></button><span class="mono"></span><button class="icon-btn next" aria-label="下一张"><svg aria-hidden="true" class="icon"><use href="#i-right"/></svg></button></div>
+    </dialog>
+  </main>
+  <footer id="siteFooter"></footer>
+  <noscript>此页的作品预览需要 JavaScript。可直接查看 <a href="https://space.bilibili.com/71156929">B 站空间</a> 和 <a href="https://github.com/wregR">GitHub</a>。</noscript>
+  <script src="content/site-content.js"></script>
+  <script src="site.js"></script>
+  <script src="home.js"></script>
+  <script src="content/videos.js"></script>
+  <script src="content/covers.js"></script>
+  <script src="videos.js"></script>
+  <script src="content/repos.js"></script>
+  <script src="projects.js"></script>
+</body>
 </html>

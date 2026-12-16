@@ -30,6 +30,7 @@ const uploadLimits = {
 
 const loginPanel = document.querySelector("#loginPanel");
 const adminPanel = document.querySelector("#adminPanel");
+const logoutButton = document.querySelector("#logoutButton");
 const loginButton = document.querySelector("#loginButton");
 const usernameInput = document.querySelector("#usernameInput");
 const tokenInput = document.querySelector("#tokenInput");
@@ -64,7 +65,7 @@ function formatBytes(bytes) {
 
 categoryInput.innerHTML = categories.map((name) => `<option value="${name}">${name}</option>`).join("");
 usernameInput.value = username;
-tokenInput.value = token;
+
 
 function setMessage(target, message) {
   target.textContent = message;
@@ -118,22 +119,46 @@ async function requestJson(url, options = {}) {
 function showAdmin() {
   loginPanel.hidden = true;
   adminPanel.hidden = false;
+  logoutButton.hidden = false;
 }
 
 function showLogin() {
   loginPanel.hidden = false;
   adminPanel.hidden = true;
+  logoutButton.hidden = true;
+}
+
+logoutButton.addEventListener("click", () => {
+  sessionStorage.removeItem("redstoneAdminToken");
+  sessionStorage.removeItem("redstoneAdminUsername");
+  window.location.reload();
+});
+for (const input of [usernameInput, tokenInput]) {
+  input.addEventListener("keydown", event => {
+    if (event.key === "Enter") loginButton.click();
+  });
 }
 
 function renderList() {
-  workList.innerHTML = works.length
-    ? works.map((work) => `
-      <button class="admin-work-item ${work.id === activeId ? "active" : ""}" data-id="${work.id}">
-        <strong>${work.title}</strong>
-        <span>${work.category}</span>
-      </button>
-    `).join("")
-    : `<p class="empty">还没有作品，先新建一个。</p>`;
+  workList.replaceChildren();
+  if (!works.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = "还没有作品，先新建一个。";
+    workList.append(empty);
+  }
+  for (const work of works) {
+    const button = document.createElement("button");
+    button.className = "admin-work-item";
+    button.classList.toggle("active", work.id === activeId);
+    button.dataset.id = work.id;
+    const title = document.createElement("strong");
+    const category = document.createElement("span");
+    title.textContent = work.title;
+    category.textContent = work.category;
+    button.append(title, category);
+    workList.append(button);
+  }
 }
 
 function clearForm() {
@@ -305,14 +330,16 @@ loginButton.addEventListener("click", async () => {
     setMessage(loginMessage, "请输入管理员用户名和口令。");
     return;
   }
-  sessionStorage.setItem("redstoneAdminUsername", username);
-  sessionStorage.setItem("redstoneAdminToken", token);
   setMessage(loginMessage, "正在进入后台...");
   try {
     await loadWorks();
+    sessionStorage.setItem("redstoneAdminUsername", username);
+    sessionStorage.setItem("redstoneAdminToken", token);
+    tokenInput.value = "";
     setMessage(loginMessage, "");
   } catch (error) {
     showLogin();
+    tokenInput.value = "";
     setMessage(loginMessage, error.message);
   }
 });

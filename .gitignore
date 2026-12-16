@@ -4,4 +4,7 @@ node_modules/
 .env.*
 !.env.example
 PRIVATE_ADMIN_KEY.txt
+output/
+dist/
+.playwright-cli/
 

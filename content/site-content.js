@@ -3,20 +3,37 @@ window.WREG_SITE_CONTENT = {
     "schemaVersion": 3,
     "title": "wreg｜Minecraft技术创作者与社区建设者",
     "description": "wreg 的 Minecraft 红石技术、储电系统与社区实践个人简介。",
-    "updatedAt": "2026-07-31"
+    "updatedAt": "2026-12-16"
   },
   "identity": {
     "name": "wreg",
     "realName": "",
-    "headline": "Minecraft技术创作者与社区建设者",
+    "headline": "Minecraft 红石技术创作者",
     "summary": "B站红石技术创作者｜Minecraft储电与物流系统设计者｜RSTL创始人｜西北工业大学Minecraft创作协会前社长",
     "university": "西北工业大学",
     "school": "航空学院",
-    "degree": "博士",
+    "degree": "直博生",
+    "intro": "我设计储电和物流系统，也是 RSTL 的创始人。在西北工业大学航空学院读博，研究无人机感知与路径规划。",
     "email": "shupinqi@mail.nwpu.edu.cn",
     "researchDirection": "无人系统智能感知与规划"
   },
   "minecraft": {
+    "featured": [
+      {"id":"BV1k4TG6ZE7w","name":"百层超现实多人选层电梯"},
+      {"id":"BV1N5pj67EXD","name":"动态黑名单分流器详解"},
+      {"id":"BV1TaXYY1EnC","name":"第二代 64 倍速极速分盒器"},
+      {"id":"BV1hj411j7Qs","name":"矿车式自适应堆分打包机"},
+      {"id":"BV15H4y1h7zX","name":"8gt 自适应黑名单整流"},
+      {"id":"BV1hN411a781","name":"高速分整流全物品"}
+    ],
+    "milestones": [
+      {"year":"2018","title":"0 tick 树场","id":"BV1gs411T7VD"},
+      {"year":"2023","title":"高速分整流全物品","id":"BV1hN411a781"},
+      {"year":"2024","title":"储电档案馆","id":"BV1ap421Z7g1"},
+      {"year":"2025","title":"第二代 64 倍速分盒器","id":"BV1TaXYY1EnC"},
+      {"year":"2026","title":"百层多人选层电梯","id":"BV1k4TG6ZE7w"},
+      {"year":"2026","title":"原创动画《最后一趟》","id":"BV1zoCkzjEV8"}
+    ],
     "title": "wreg｜Minecraft技术创作者与社区建设者",
     "positioning": "B站红石技术创作者｜Minecraft储电与物流系统设计者｜RSTL创始人｜西北工业大学Minecraft创作协会前社长",
     "introduction": [
@@ -52,26 +69,31 @@ window.WREG_SITE_CONTENT = {
         "blocks": [
           {
             "title": "百层超现实多人选层电梯",
+            "videos": [{"id":"BV1k4TG6ZE7w","label":"电梯演示"},{"id":"BV1tUM56LEhv","label":"选层与调度讲解"}],
             "paragraphs": ["设计并完成百层规模的多人选层红石电梯系统，综合应用数字编码、楼层请求存储、任务调度、方向控制、停靠逻辑和状态显示等技术。","该作品的主要难点不只是机械轿厢，而是大量异步请求、机械动作和数字状态之间的系统协调，体现了较强的数电、械电与系统集成能力。"],
             "bullets": ["百层地址编码与译码","多人同时呼叫和选层","楼层请求锁存","运行方向判断","同方向沿途响应","轿厢任务与外部呼梯协调","请求完成后的自动清除","实时楼层显示","服务器多人使用适配"]
           },
           {
             "title": "高速分盒器系列",
+            "videos": [{"id":"BV1jg1MYMEGY","label":"初代高速分盒器"},{"id":"BV1TaXYY1EnC","label":"第二代分盒器教学"}],
             "paragraphs": ["围绕高速潜影盒物流持续开展多代技术研发，形成从初代结构、第二代高速方案，到实际储电系统应用的完整技术路线。","相关成果不仅作为作品公开，也被整理为储电技术教程，用于讲解高速分盒系统的设计原理和工程取舍。"],
             "bullets": ["高频物品流下的快速分盒","缓存与换盒时序协调","不同队列间的负载分配","实体生命周期和复位延迟","多打包单元的动态调度","系统吞吐与稳定性的平衡"]
           },
           {
             "title": "自适应堆分打包系列",
+            "videos": [{"id":"BV1hj411j7Qs","label":"矿车式打包机"},{"id":"BV1HFPxeCE4m","label":"自适应堆分类教学"}],
             "paragraphs": ["先后发布多套面向不同版本和输入形式的自适应堆分打包方案，包括1.19+矿车式结构、队列式结构及合集型教学内容。","通过持续迭代，形成了较为完整的堆分打包技术认知，而非局限于单一机器展示。"],
             "bullets": ["物品数量与盒子容量判断","满盒与非满盒分离","连续输入下的换盒时序","队列长度与打包周期匹配","缓存区状态管理","多单元并行处理","不同物流场景下的结构适配"]
           },
           {
             "title": "高速黑名单整流与物品筛选",
+            "videos": [{"id":"BV15H4y1h7zX","label":"黑名单整流"},{"id":"BV1N5pj67EXD","label":"动态分流器讲解"}],
             "paragraphs": ["针对传统整流系统在复杂物品流中的效率和兼容性问题，设计自适应黑名单整流、盒子筛选排序及相关物流结构。"],
             "bullets": ["黑名单与白名单识别","散装物品和潜影盒分离","不同容量盒子分类","异常输入拦截","高速物品流连续处理","与全物品仓储系统联动"]
           },
           {
             "title": "全物品储存与生产系统",
+            "videos": [{"id":"BV1hN411a781","label":"全物品系统演示"},{"id":"BV1YZ421M7Kn","label":"九核炼药机"}],
             "paragraphs": ["参与设计和发布多套全物品、熔炉、炼药和物流终端系统，将多个储电子模块整合为可长期运行的完整工程。","设计中重视模块接口、缓存容量、处理周期、错误输入和服务器多人操作等工程问题。"],
             "bullets": ["高速分整流全物品","潜影盒仓储与缓存","无损高速拆包","矿车分流与运输","白名单防呆熔炉组","全锁多功能炼药系统","服务器多人使用保护"]
           }
@@ -88,11 +110,13 @@ window.WREG_SITE_CONTENT = {
           },
           {
             "title": "储电档案馆",
+            "videos": [{"id":"BV1ap421Z7g1","label":"档案馆介绍"}],
             "paragraphs": ["发起并建设Minecraft储电档案馆，尝试对国内储电作品进行长期整理、分类和保存。","该项目旨在改善储电作品分散、参数标准不统一、历史资料难以追踪等问题，为创作者和学习者提供相对系统的技术资料库。"],
             "bullets": ["作者与作品来源","游戏版本","机器类型","输入输出能力","体积与堆叠方式","方向性和位置性","使用限制","投影与开源资料","不同技术路线之间的继承关系"]
           },
           {
             "title": "储电技术教程",
+            "videos": [{"id":"BV1RvWmzTEZy","label":"红石大讲堂"},{"id":"BV1f8411C7mX","label":"矿车科技教学"}],
             "paragraphs": ["持续发布Minecraft储电基础与进阶教程，将个人作品研发经验转化为可传播的技术知识。","曾参与红石技术讲堂等社区活动，面向玩家系统讲解储电理念与系统设计方法。"],
             "bullets": ["储电基本理念","自适应堆分类","高速分盒器","堆分打包","整流与物品筛选","缓存和队列","全物品物流流程","系统模块选择","常见故障和工程取舍"]
           }
@@ -159,6 +183,21 @@ window.WREG_SITE_CONTENT = {
     "title": "无人系统智能感知与规划",
     "description": "围绕无人系统在复杂环境中的环境感知、状态理解、路径规划与任务规划开展研究。",
     "topics": ["无人系统","智能感知","路径规划","任务规划"],
+    "questions": [
+      "在无人机仿真中，把感知、规划和控制接在一起，观察飞行器如何响应环境变化。",
+      "从激光雷达的距离观测出发，逐步分辨可通行空间、障碍物和未知区域。",
+      "在已有地图上寻找全局航线，遇到移动障碍时，根据周围环境调整局部运动。",
+      "以风电场巡检为例，研究多台风机的访问顺序，以及航段之间如何衔接。"
+    ],
+    "additionalProjects": {
+      "Todolist_helper": ["桌面工具","Windows 桌面日清单和整月计划工具，支持提醒与拖动排序。"],
+      "mineru-local-community": ["文档工具","基于 MinerU 的 Windows 本地 PDF 解析工具，支持批处理、离线预览和多格式导出。"],
+      "minecraft-coding-chest-array-fast-generater": ["Minecraft 工具","Minecraft 编码箱阵列生成工具。"],
+      "opencode-relay-monitor": ["开发工具","查看第三方 API 的响应延迟和使用额度。"],
+      "storage-tech-test-helper": ["Minecraft 模组","用于测试储电系统和红石机械的 Fabric 模组，目前为测试版。"],
+      "organize-mc-schematics": ["Minecraft 工具","整理 Minecraft 和 Litematica 投影文件的 Codex 技能。"],
+      "wreg-personal-site": ["个人网站","本站的开源代码，包含个人履历、视频、红石档案和科研项目。"]
+    },
     "githubUrl": "https://github.com/wregR",
     "publications": [],
     "projects": [
@@ -217,8 +256,8 @@ window.WREG_SITE_CONTENT = {
     {"id":"rstl-03","image":"assets/images/works/rstl-03.png"},
     {"id":"rstl-07","image":"assets/images/works/rstl-07.png"},
     {"id":"rstl-36","image":"assets/images/works/rstl-36.png"},
-    {"id":"rstl-51","image":"assets/images/works/rstl-51.png"},
-    {"id":"rstl-54","image":"assets/images/works/rstl-54.png"},
+    {"id":"rstl-51","image":"assets/images/works/rstl-51.png","title":"8gt 物盒一体化整流","video":"BV1guNwzXEt6"},
+    {"id":"rstl-54","image":"assets/images/works/rstl-54.png","title":"百层超现实多人选层电梯","video":"BV1k4TG6ZE7w"},
     {"id":"rstl-19","image":"assets/images/works/rstl-19.png"},
     {"id":"v1201-50","image":"assets/images/works/v1201-50.png"},
     {"id":"v1201-67","image":"assets/images/works/v1201-67.png"},

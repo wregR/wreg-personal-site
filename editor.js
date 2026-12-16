@@ -1,5 +1,5 @@
 const STORAGE_KEY = "wreg-personal-site-content-v1";
-const fields = ["name", "realName", "headline", "summary", "university", "school", "degree", "email", "researchDirection"];
+const fields = ["name", "realName", "headline", "intro", "summary", "university", "school", "degree", "email", "researchDirection"];
 const jsonEditor = document.getElementById("jsonEditor");
 const validation = document.getElementById("validation");
 const statusNode = document.getElementById("status");
@@ -25,6 +25,10 @@ function setStatus(message, kind = "") {
 }
 
 function fillForm(data) {
+  const base = window.WREG_SITE_CONTENT;
+  data.identity = { ...base.identity, ...data.identity };
+  data.minecraft = { ...base.minecraft, ...data.minecraft };
+  data.research = { ...base.research, ...data.research };
   fields.forEach((field) => {
     document.getElementById(field).value = data.identity[field] || "";
   });
@@ -45,7 +49,10 @@ function syncBasicFields() {
 function validateJSON() {
   try {
     const data = JSON.parse(jsonEditor.value);
-    if (data.site?.schemaVersion !== 3 || !data.identity || !Array.isArray(data.works) || !Array.isArray(data.minecraft?.sections) || !data.research) {
+    if (data.site?.schemaVersion !== 3 || !data.identity || !Array.isArray(data.works) ||
+        !Array.isArray(data.minecraft?.sections) || !Array.isArray(data.minecraft.introduction) ||
+        !Array.isArray(data.minecraft.tags) || !Array.isArray(data.research?.projects) ||
+        !Array.isArray(data.research.topics) || !Array.isArray(data.links)) {
       throw new Error("必须是版本3资料，并包含 identity、minecraft.sections、research 和 works 字段");
     }
     validation.textContent = "JSON格式正确，可以保存";
@@ -103,6 +110,9 @@ document.getElementById("importInput").addEventListener("change", async (event) 
   if (!file) return;
   try {
     const data = JSON.parse(await file.text());
+    if (data.site?.schemaVersion !== 3 || !data.identity || !data.research || !Array.isArray(data.minecraft?.sections)) {
+      throw new Error("请选择版本 3 的个人站资料备份");
+    }
     fillForm(data);
     setStatus(`已载入 ${file.name}，尚未保存`, "pending");
   } catch (error) {

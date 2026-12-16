@@ -7,24 +7,23 @@
     <meta name="referrer" content="no-referrer" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'self'; script-src 'self'; style-src 'self';" />
     <title>档案维护控制台</title>
+    <link rel="icon" href="assets/mark.svg">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="home.css">
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="admin.css" />
   </head>
   <body>
     <header class="topbar">
-      <div class="brand" aria-label="独立档案维护控制台">
-        <span class="brand-block"></span>
-        <span>
-          <strong>档案维护控制台</strong>
-          <small>Restricted / Key Required</small>
-        </span>
-      </div>
+      <a class="brand" href="archive.html"><img src="assets/mark.svg" alt="">wreg</a>
+      <strong>档案维护控制台</strong>
+      <button type="button" class="admin-button" id="logoutButton" hidden>退出登录</button>
     </header>
 
     <main class="admin-shell">
       <section id="loginPanel" class="admin-login">
         <h1>管理员登录</h1>
-        <p>该页面不在公开网站中提供入口。用户名和口令都会由服务端环境变量核验，通过后才可读取或修改档案数据。</p>
+        <p>登录后可维护红石档案、上传封面和作品文件。</p>
         <label>
           管理员用户名
           <input id="usernameInput" type="text" autocomplete="username" />
@@ -34,7 +33,7 @@
           <input id="tokenInput" type="password" autocomplete="current-password" />
         </label>
         <button id="loginButton" class="admin-button">进入后台</button>
-        <p id="loginMessage" class="admin-message"></p>
+        <p id="loginMessage" class="admin-message" role="status"></p>
         <p class="admin-security-note">用户名和口令只保留在当前浏览器会话中；关闭标签页后需要重新输入。</p>
       </section>
 
@@ -97,7 +96,7 @@
               <span id="imagesProgressFill"></span>
               <strong id="imagesProgressText"></strong>
             </div>
-            <input id="image" placeholder="封面图地址会自动填入，也可以手动粘贴" />
+            <input id="image" aria-label="封面图地址" placeholder="封面图地址会自动填入，也可以手动粘贴" />
 
             <div class="upload-row">
               <label>
@@ -110,10 +109,10 @@
               <span id="downloadsProgressFill"></span>
               <strong id="downloadsProgressText"></strong>
             </div>
-            <input id="download" placeholder="下载地址会自动填入，也可以手动粘贴" />
+            <input id="download" aria-label="下载地址" placeholder="下载地址会自动填入，也可以手动粘贴" />
 
             <button class="admin-button save" type="submit">保存作品</button>
-            <p id="formMessage" class="admin-message"></p>
+            <p id="formMessage" class="admin-message" role="status"></p>
           </form>
         </section>
       </section>

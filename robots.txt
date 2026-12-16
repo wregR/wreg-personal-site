@@ -1,3 +1,5 @@
 User-agent: *
-Disallow: /control-center-wreg.html
-Disallow: /editor.html
+Disallow: /control-center-wreg
+Disallow: /editor
+Disallow: /api/
+Sitemap: https://wreg-personal-site.netlify.app/sitemap.xml

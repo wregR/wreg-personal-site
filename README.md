@@ -1,57 +1,45 @@
 # wreg 个人网站
 
-一个以 Minecraft 红石技术为主线的个人网站，包含三个公开页面：个人简介、红石档案馆与科研。旧的 `redstone-gallery.netlify.app` 站点不属于本项目的部署目标，也不会被本项目改动。
+[新版首页](https://wregr.github.io/wreg-personal-site/) · [视频作品](https://wregr.github.io/wreg-personal-site/videos.html) · [红石档案馆](https://wregr.github.io/wreg-personal-site/archive.html) · [科研与开源](https://wregr.github.io/wreg-personal-site/research.html#projects) · [个人档案](https://wregr.github.io/wreg-personal-site/#profile)
 
-**在线访问：** [https://wreg-personal-site.netlify.app](https://wreg-personal-site.netlify.app)
+这个网站记录我在 Minecraft 里的储电、物流与红石机械创作，也介绍无人机感知与规划研究。首页的机器模型来自原有的 13 张渲染图。可以自动轮播、手动切换、滑动或放大查看原图。
 
-## 页面
+## 访问与数据更新
 
-- `index.html`：wreg 的 Minecraft 技术创作、社群建设与作品轮播。
-- `archive.html`：可检索、可分类的红石档案馆；新站首次上线时为空档案馆。
-- `research.html`：独立的科研页面，含研究方向、GitHub 开源项目和后续论文入口。
-- `editor.html`：不在公开导航出现的本地资料编辑器。
-- `control-center-wreg.html`：不在公开导航出现的档案馆管理控制台。
+| 功能 | GitHub Pages 公开版 | 本地及 Netlify 完整版 |
+| --- | --- | --- |
+| GitHub | 浏览器直接读取 wregR 名下公开仓库 | 优先使用同源 /api/github，异常时可直连 GitHub |
+| 视频 | 发布时生成目录，按需打开 B 站官方播放器 | 另通过 /api/videos 尝试更新公开投稿目录 |
+| 作品档案 | 读取构建时的公开档案快照，可前往原站 | Netlify 通过 /api/works 读取 Blobs，本地轻量服务提供单独的示例预览 |
+| 资料编辑与管理 | 不发布编辑器和管理控制台 | 保留浏览器草稿与导入导出，档案读写需要 Netlify Functions 和管理员凭据 |
 
-## 本地预览
+**更新公开仓库无需重新部署。** 打开首页或科研页会检查数据，页面持续可见时约每 5 分钟更新。仓库名、最近推送时间、描述、主语言、星标和链接来自 [GitHub 公共接口](https://docs.github.com/en/rest/repos/repos#list-repositories-for-a-user)。已有仓库用 ID 关联手写中文资料。未列为公开仓库的原有项目只保留历史介绍。页面不读取私有仓库、提交内容或完整 README。外部接口异常时显示快照与日期，遇到限流按响应头延后请求。
 
-安装依赖后可运行：
+视频来自 [wreg 的 B 站空间](https://space.bilibili.com/71156929)。检索支持标题、BV 号、主题和部分作品别名。只纳入该账号本人公开投稿，播放器遵循 [B 站站外播放说明](https://player.bilibili.com/)，不托管视频流。视频详情可分享，例如[百层多人选层电梯](https://wregr.github.io/wreg-personal-site/videos.html#watch/BV1k4TG6ZE7w)。部分手机浏览器需再次点播放器中央的播放键。
 
-```text
+## 本地运行
+
+使用 Node.js 22.18+ 或 24。Windows 可以直接双击 `start-local.cmd`。命令行预览使用以下命令。
+
+```sh
 npm ci
 npm run local
 ```
 
-浏览器打开 `http://127.0.0.1:4177/`。若需要测试 Netlify Functions，使用：
+打开 [本地首页](http://127.0.0.1:4177/)。操作方法、发布步骤和凭据设置见 [本地使用说明](LOCAL_USAGE.md)。
 
-```text
-npx netlify dev
+## 分支与部署
+
+- `feat/portfolio-live-feeds` 保存本轮完整源码、测试和维护说明。
+- `gh-pages` 只放经检查的公共页面与资源。GitHub Pages 从此分支根目录发布。使用平台提供的 HTTPS 项目地址，无需购买独立域名。
+- 本次未替换 `main` 和[原 Netlify 站点](https://wreg-personal-site.netlify.app/)。Netlify 的构建命令为 `npm run build`，发布目录为 `dist`，函数目录为 `netlify/functions`。旧的 redstone-gallery 站点不属于本项目。
+
+## 验证
+
+```sh
+npm run verify
+npm run test:live
+npm run check:pages
 ```
 
-## 档案馆后台安全
-
-后台不在任何公开页面、站点地图或搜索索引中。服务端会同时核验管理员用户名和口令，且凭据只保存在当前浏览器会话中。
-
-部署前在 Netlify 项目环境变量中设置：
-
-```text
-REDSTONE_ADMIN_TOKEN
-REDSTONE_ADMIN_USERNAME
-```
-
-未设置该变量时，后台会安全地返回“尚未配置管理员密钥”，不会允许任何管理或上传操作。真实密钥绝不能提交到 GitHub；可参考 [`.env.example`](.env.example)。
-
-管理员凭据仅保存在本机的 `PRIVATE_ADMIN_KEY.txt`，该文件已经被 Git 忽略；请妥善保存，不要公开或提交。
-
-## 技术栈
-
-- 原生 HTML、CSS、JavaScript
-- Netlify Functions
-- Netlify Blobs（档案条目和上传文件）
-
-## 部署流程
-
-1. 将此目录上传到新的公开 GitHub 仓库。
-2. 创建新的 Netlify 站点并连接该仓库或手动部署。
-3. 在 Netlify 中设置 `REDSTONE_ADMIN_TOKEN`。
-4. 先创建预览部署并验证三页、空档案馆和后台密钥拒绝逻辑。
-5. 再发布为生产站点。
+第一条运行构建、单元与隔离存储测试、类型检查和无头浏览器检查。后两条需要联网。Windows 默认使用 Edge，其他系统默认使用 Chrome，也可设置 `BROWSER_CHANNEL` 指定已安装的 Chromium 浏览器通道。详细范围见[本轮验证记录](docs/VERIFICATION.md)。
