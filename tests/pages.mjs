@@ -8,7 +8,7 @@ const names = (await readdir(root, { recursive: true, withFileTypes: true }))
   .filter(name => !name.startsWith(".git/"));
 const assets = new Set(names);
 for (const name of names) {
-  assert.match(name, /^(?:\.nojekyll|404\.html|(?:index|archive|research|videos)\.html|(?:home|pages)\.css|(?:app|site|videos|home|theme|projects|research)\.js|sitemap\.xml|content\/(?:site-content|archive|repos|covers|github|videos)\.js|assets\/[\w./-]+\.(?:png|webp|svg))$/);
+  assert.match(name, /^(?:\.nojekyll|404\.html|(?:index|archive|research|videos)\.html|(?:home|pages)\.css|(?:app|site|videos|home|theme|projects|research)\.js|sitemap\.xml|content\/(?:site-content|archive|repos|covers|github|videos|video-feed)\.js|assets\/[\w./-]+\.(?:png|webp|svg))$/);
   if (!/\.(?:css|js|html|xml)$/.test(name)) continue;
   const text = await readFile(root + "/" + name, "utf8");
   assert.doesNotMatch(text, /REDSTONE_ADMIN|x-admin-token|control-center-wreg|NETLIFY_AUTH|PRIVATE_ADMIN|ghp_[A-Za-z0-9]+/i);

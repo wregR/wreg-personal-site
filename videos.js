@@ -22,30 +22,28 @@
     const watch = make("button", "watch");
     const name = featured.find(f => f.id === v.id)?.name || v.title;
     watch.title = v.title;
-    watch.setAttribute("aria-label", "播放 " + duration(v.duration) + " " + name);
+    const length = v.duration > 0 ? duration(v.duration) : "";
+    watch.setAttribute("aria-label", ["播放", length, name].filter(Boolean).join(" "));
     const preview = make("div", "cover");
     const image = make("img");
-    image.alt = "";
     image.width = 768;
     image.height = 432;
-    image.loading = "lazy";
-    image.referrerPolicy = "no-referrer";
-    const local = v.cover && window.WREG_COVERS[v.id] === v.cover;
-    const remote = /^https:\/\/i\d\.hdslb\.com\/bfs\//.test(v.cover);
-    if (local) image.src = "assets/covers/" + v.id + ".webp";
-    else if (remote) image.src = v.cover + "@672w_378h_1c.webp";
-    else image.hidden = true;
-    image.onerror = () => { image.hidden = true; };
-    preview.append(icon("bili"), image, make("span", "duration mono", duration(v.duration)), icon("play"));
+    loadVideoCover(image, v);
+    preview.append(icon("bili"), image);
+    if (length) preview.append(make("span", "duration mono", length));
+    preview.append(icon("play"));
     const title = make("span", "video-title", name);
     watch.append(preview, title);
     watch.onclick = () => play(v);
     const meta = make("div", "v-meta");
-    const views = v.views >= 10000 ? (v.views / 10000).toFixed(1) + " 万" : v.views.toLocaleString("zh-CN");
+    if (Number.isFinite(v.views)) {
+      const views = v.views >= 10000 ? (v.views / 10000).toFixed(1) + " 万" : v.views.toLocaleString("zh-CN");
+      meta.append(icon("eye"), make("span", "", views + " 播放"));
+    }
     const source = linkTo("https://www.bilibili.com/video/" + v.id + "/", "B 站", "original");
     source.append(icon("external"));
     source.setAttribute("aria-label", name + "，在 B 站打开");
-    meta.append(icon("eye"), make("span", "", views + " 播放"), make("span", "", displayDate(v.published * 1000)), source);
+    meta.append(make("span", "", displayDate(v.published * 1000)), source);
     item.append(watch, meta);
     return item;
   }
@@ -59,7 +57,7 @@
       const chosen = mode === tags[1] ? picks() : videos.filter(v => mode === tags[0] || topic(v) === mode);
       selected = chosen.filter(v => [v.title, v.id, topic(v), featured.find(f => f.id === v.id)?.name,
         content.minecraft.milestones.find(m => m.id === v.id)?.title].join(" ").toLowerCase().includes(query));
-      selected.sort((a, b) => order.value === "popular" ? b.views - a.views :
+      selected.sort((a, b) => order.value === "popular" ? (b.views ?? -1) - (a.views ?? -1) :
         order.value === "old" ? a.published - b.published : b.published - a.published);
       for (const b of filters.children) b.setAttribute("aria-pressed", String(b.textContent === mode));
       $("#videoCount").textContent = "共 " + selected.length + " 个视频";
@@ -163,10 +161,10 @@
     if (video && !dlg.open) play(video, false);
   }
   window.addEventListener("hashchange", openShared);
-  syncFeed("videos", window.WREG_VIDEOS, (feed, status) => {
+  syncVideos((feed, status) => {
     const changed = JSON.stringify(videos) !== JSON.stringify(feed.items);
     videos = feed.items;
     if (changed) { render(); openShared(); }
     syncLabel($("#videoStatus"), feed, status);
-  }, v => /^BV[a-zA-Z0-9]{10}$/.test(v?.id) && typeof v.title === "string" && Number.isFinite(v.views));
+  });
 })();

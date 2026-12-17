@@ -29,12 +29,13 @@ await writeFile(root + "/.nojekyll", "");
 await mkdir(root + "/content", { recursive: true });
 await writeFile(root + "/content/archive.js", "window.WREG_ARCHIVE = " + JSON.stringify({ works }) + ";\n");
 for (const file of [...staticFiles, ...assets]) {
-  const target = root + "/" + file.replace("github.mjs", "github.js");
+  const target = root + "/" + file.replace(/\.mjs$/, ".js");
   await mkdir(dirname(target), { recursive: true });
-  if (file.endsWith(".html") || file === "sitemap.xml" || file === "projects.js") {
+  if (file.endsWith(".html") || file === "sitemap.xml" || file === "projects.js" || file === "site.js") {
     let doc = await readFile("dist/" + file, "utf8");
     doc = doc.replace('<html lang="zh-CN">', '<html lang="zh-CN" data-host="pages">')
-      .replaceAll(production, base).replace("./content/github.mjs", "./content/github.js");
+      .replaceAll(production, base).replace("./content/github.mjs", "./content/github.js")
+      .replace("./content/video-feed.mjs", "./content/video-feed.js");
     for (const page of pages.slice(1)) {
       doc = doc.replaceAll(base + "/" + page, base + "/" + page + ".html");
     }

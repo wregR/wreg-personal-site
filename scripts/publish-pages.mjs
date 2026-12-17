@@ -21,7 +21,7 @@ function checkTarget() {
     git("remote", "get-url", "--push", "origin") !== remote) throw Error("Expected the dedicated gh-pages checkout in output/pages");
 }
 if (publish) checkTarget();
-for (const path of ["scripts/build.mjs", "scripts/pages.mjs", "tests/pages.mjs"]) {
+for (const path of ["scripts/build.mjs", "scripts/pages.mjs", "tests/pages.mjs", "tests/video-pages.mjs"]) {
   const args = publish && standalone ? [path, "--checkout"] : [path];
   run(process.execPath, args);
 }

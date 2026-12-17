@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit --allowImportingTsExtensions --module nodenext --target es2022 --skipLibCheck netlify/functions/works.mts netlify/functions/admin-upload.mts netlify/functions/admin-works.mts netlify/functions/files.mts",
     "test:live": "node tests/live.mjs",
     "test:ui": "node tests/browser.mjs",
+    "test:video-sync": "node tests/video-pages.mjs",
     "snapshot": "node scripts/snapshot.mjs",
     "update:videos": "node scripts/snapshot.mjs --videos-only --covers",
     "check:pages": "node scripts/publish-pages.mjs",

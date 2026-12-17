@@ -9,13 +9,17 @@
 | 功能 | GitHub Pages 公开版 | 本地及 Netlify 完整版 |
 | --- | --- | --- |
 | GitHub | 浏览器直接读取 wregR 名下公开仓库 | 优先使用同源 /api/github，异常时可直连 GitHub |
-| 视频 | 发布时生成目录，按需打开 B 站官方播放器 | 另通过 /api/videos 尝试更新公开投稿目录 |
+| 视频 | 自动读取最近投稿、合并历史目录，按需打开 B 站播放器 | 通过 /api/videos 尝试刷新完整公开投稿目录 |
 | 作品档案 | 读取构建时的公开档案快照，可前往原站 | Netlify 通过 /api/works 读取 Blobs，本地轻量服务提供单独的示例预览 |
 | 资料编辑与管理 | 不发布编辑器和管理控制台 | 保留浏览器草稿与导入导出，档案读写需要 Netlify Functions 和管理员凭据 |
 
 **更新公开仓库无需重新部署。** 打开首页或科研页会检查数据，页面持续可见时约每 5 分钟更新。仓库名、最近推送时间、描述、主语言、星标和链接来自 [GitHub 公共接口](https://docs.github.com/en/rest/repos/repos#list-repositories-for-a-user)。已有仓库用 ID 关联手写中文资料。未列为公开仓库的原有项目只保留历史介绍。页面不读取私有仓库、提交内容或完整 README。外部接口异常时显示快照与日期，遇到限流按响应头延后请求。
 
-视频来自 [wreg 的 B 站空间](https://space.bilibili.com/71156929)。检索支持标题、BV 号、主题和部分作品别名。只纳入该账号本人公开投稿，播放器遵循 [B 站站外播放说明](https://player.bilibili.com/)，不托管视频流。视频详情可分享，例如[百层多人选层电梯](https://wregr.github.io/wreg-personal-site/videos.html#watch/BV1k4TG6ZE7w)。部分手机浏览器需再次点播放器中央的播放键。
+**发布 B 站新视频无需重新部署。** 首页、视频页和档案馆打开时会检查 [wreg 的公开投稿](https://space.bilibili.com/71156929)，同一浏览器共用 15 分钟缓存。页面保持可见时会继续检查。数据经公开订阅源提供，可能有延迟。若临时不可用，页面保留旧数据并在约 5 分钟后重试。
+
+原有 100 条视频为发布时按投稿人 UID 核验的历史目录。网页通过 [RSSHub 订阅源](https://rss.wudifeixue.com/bilibili/user/video/71156929) 自动补入较新的记录，按 BV 号去重。订阅窗口有限，首次访问可补入的记录取决于源站。已见过的更新会缓存在当前浏览器里。完整机制、来源和边界见[使用说明](LOCAL_USAGE.md)。
+
+检索支持标题、BV 号、主题和部分作品别名。播放器遵循 [B 站站外播放说明](https://player.bilibili.com/)，不托管视频流。视频详情可分享，例如[百层多人选层电梯](https://wregr.github.io/wreg-personal-site/videos.html#watch/BV1k4TG6ZE7w)。部分手机浏览器需再次点播放器中央的播放键。
 
 ## 本地运行
 
