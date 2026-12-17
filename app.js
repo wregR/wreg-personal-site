@@ -19,6 +19,7 @@ const categories = [
 ];
 
 let works = [];
+let archiveVideos = window.WREG_VIDEOS.items;
 const categoryNav = $("#categoryNav");
 const gallery = $("#gallery");
 const searchInput = $("#searchInput");
@@ -69,7 +70,7 @@ function renderMachineVisual(work) {
 }
 function renderRelated(category, query) {
   const term = (query.trim() || related[category] || "").toLowerCase();
-  const videos = window.WREG_VIDEOS.items;
+  const videos = archiveVideos;
   const matches = term ? videos.filter(v => (v.title + v.id).toLowerCase().includes(term)) :
     content.minecraft.featured.map(f => videos.find(v => v.id === f.id)).filter(Boolean);
   $("#related").hidden = !matches.length;
@@ -77,11 +78,7 @@ function renderRelated(category, query) {
   $("#archiveVideos").replaceChildren(...matches.slice(0, 6).map(v => {
     const a = linkTo("videos.html#watch/" + v.id, "", "archive-video");
     const img = make("img");
-    img.alt = "";
-    img.referrerPolicy = "no-referrer";
-    img.loading = "lazy";
-    img.src = window.WREG_COVERS[v.id] === v.cover ? "assets/covers/" + v.id + ".webp" : v.cover + "@672w_378h_1c.webp";
-    img.onerror = () => { img.hidden = true; };
+    loadVideoCover(img, v);
     const frame = make("div", "cover");
     frame.append(icon("bili"), img, icon("play"));
     a.append(frame, make("span", "video-title", content.minecraft.featured.find(f => f.id === v.id)?.name || v.title));
@@ -207,3 +204,9 @@ window.addEventListener("hashchange", () => {
 });
 renderGallery();
 loadRemoteWorks();
+syncVideos(feed => {
+  if (archiveVideos === feed.items) return;
+  archiveVideos = feed.items;
+  const { route, value } = getRoute();
+  if (route !== "work" && state !== "loading") renderRelated(route === "category" ? value : "全部", searchInput.value);
+});

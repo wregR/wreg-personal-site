@@ -169,9 +169,41 @@ function initDialog(dialog) {
   });
 }
 
+function loadVideoCover(image, video) {
+  image.alt = "";
+  image.loading = "lazy";
+  image.referrerPolicy = "no-referrer";
+  const url = video.cover;
+  if (!/^https:\/\/i\d\.hdslb\.com\/bfs\/[\w./-]+$/i.test(url)) {
+    image.hidden = true;
+    return;
+  }
+  const local = window.WREG_COVERS[video.id] === url;
+  const sources = [url + "@672w_378h_1c.webp", url];
+  if (local) sources.unshift("assets/covers/" + video.id + ".webp");
+  image.onerror = () => {
+    if (sources.length) image.src = sources.shift();
+    else image.hidden = true;
+  };
+  image.src = sources.shift();
+}
+
+function syncVideos(render) {
+  const recent = document.documentElement.dataset.host === "pages" && location.protocol !== "file:"
+    ? async cached => {
+      const { recentVideos } = await import("./content/video-feed.js");
+      return recentVideos(window.WREG_VIDEOS, cached);
+    } : undefined;
+  syncFeed("videos", window.WREG_VIDEOS, render, v =>
+    /^BV[a-zA-Z0-9]{10}$/.test(v?.id) && typeof v.title === "string" && v.title.length > 0 &&
+    Number.isSafeInteger(v.published) && (v.views === null || Number.isFinite(v.views)) &&
+    (v.duration === null || Number.isFinite(v.duration)) && typeof v.cover === "string" &&
+    (!v.cover || /^https:\/\/i\d\.hdslb\.com\/bfs\/[\w./-]+$/i.test(v.cover)), recent);
+}
+
 function syncFeed(name, bundled, render, valid, backup) {
   const key = "wreg-public-" + name + "-v2";
-  const interval = name === "github" ? 300000 : 3600000;
+  const interval = name === "github" ? 300000 : staticHost ? 900000 : 3600000;
   const good = data => Array.isArray(data?.items) && data.items.every(valid) && Number.isFinite(Date.parse(data.updatedAt));
   let current = bundled;
   let resume = 0, pending = false, timer;
@@ -199,7 +231,7 @@ function syncFeed(name, bundled, render, valid, backup) {
     if (!document.hidden) timer = setTimeout(refresh, Math.max(1000, nextCheck() - Date.now()));
   }
   async function requestFeed() {
-    if (staticHost) return backup();
+    if (staticHost) return backup(current);
     try {
       const response = await fetch("/api/" + name, {
         cache: "no-cache", signal: AbortSignal.timeout(14000), headers: { Accept: "application/json" }
@@ -234,7 +266,7 @@ function syncFeed(name, bundled, render, valid, backup) {
       persist();
       render(current, resume ? "cached" : "synced");
     } catch (error) {
-      resume = error.retryAt || Date.now() + Math.min(interval, 120000);
+      resume = error.retryAt || Date.now() + (name === "videos" ? 300000 : 120000);
       persist();
       render(current, "offline");
     }
@@ -261,6 +293,11 @@ function syncLabel(el, feed, status) {
   el.classList.toggle("fresh", status === "synced");
   const time = new Date(feed.updatedAt);
   el.title = "数据时间 " + time.toLocaleString("zh-CN");
+  if (feed.source && status === "synced") {
+    el.title = "最近检查 B 站公开投稿 " + time.toLocaleString("zh-CN") + "，订阅源可能有延迟";
+    el.textContent = "投稿检查于 " + two(time.getHours()) + ":" + two(time.getMinutes());
+    return;
+  }
   el.textContent = status === "synced" ? "已同步 " + two(time.getHours()) + ":" + two(time.getMinutes()) :
     (status === "offline" ? "暂用快照 · " : "数据截至 ") + time.toLocaleDateString("zh-CN");
 }
